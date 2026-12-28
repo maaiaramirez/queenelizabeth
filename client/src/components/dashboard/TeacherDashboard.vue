@@ -60,7 +60,7 @@ onMounted(async () => {
   </div>
 
   <p v-if="loading" style="opacity: 0.6; margin-top: 1.5rem">Cargando tus cursos…</p>
-  <p v-else-if="errorMsg" style="color: var(--red); margin-top: 1.5rem">⚠ {{ errorMsg }}</p>
+  <p v-else-if="errorMsg" style="color: var(--danger); margin-top: 1.5rem">⚠ {{ errorMsg }}</p>
 
   <div v-else-if="!courses.length" class="dash__panel" style="text-align: center; margin-top: 1.5rem">
     <div style="font-size: 2rem; margin-bottom: 0.5rem">📭</div>

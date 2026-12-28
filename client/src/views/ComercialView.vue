@@ -1,4 +1,6 @@
 <script setup>
+import SearchToolbar from '../components/SearchToolbar.vue'
+import { useUiStore } from '../stores/ui'
 import { computed, onMounted, ref } from 'vue'
 import DashboardLayout from '../components/DashboardLayout.vue'
 import BarChart from '../components/BarChart.vue'
@@ -8,13 +10,14 @@ import { fetchAllStudentsPayment, updatePaymentStatus } from '../services/profil
 import ReceiptModal from '../components/panel/ReceiptModal.vue'
 import EnrollmentStats from '../components/panel/EnrollmentStats.vue'
 
+const ui = useUiStore()
+
 const receiptSale = ref(null)
 
 const toast = useToastStore()
 const sales = ref([])
 const loading = ref(true)
 const errorMsg = ref('')
-const search = ref('')
 const statusFilter = ref('')
 
 const editingSaleId = ref(null)
@@ -23,7 +26,6 @@ const editAmount = ref(0)
 
 const students = ref([])
 const loadingStudents = ref(true)
-const studentSearch = ref('')
 
 async function load() {
   loading.value = true
@@ -54,7 +56,7 @@ async function loadStudents() {
 onMounted(loadStudents)
 
 const filteredStudents = computed(() => {
-  const q = studentSearch.value.trim().toLowerCase()
+  const q = ui.studentSearch.trim().toLowerCase()
   if (!q) return students.value
   return students.value.filter(
     (s) => (s.display_name || '').toLowerCase().includes(q) || (s.email || '').toLowerCase().includes(q),
@@ -114,7 +116,7 @@ const chartByMonth = computed(() => {
 const filteredRows = computed(() => {
   let rows = sales.value
   if (statusFilter.value) rows = rows.filter((s) => s.status === statusFilter.value)
-  const q = search.value.trim().toLowerCase()
+  const q = ui.saleSearch.trim().toLowerCase()
   if (q) {
     rows = rows.filter(
       (s) => (s.student_name || '').toLowerCase().includes(q) || (s.student_email || '').toLowerCase().includes(q),
@@ -170,7 +172,7 @@ async function saveEdit(saleId) {
     </div>
 
     <p v-if="loading" style="opacity: 0.6; margin-top: 1.5rem">Cargando ventas…</p>
-    <p v-else-if="errorMsg" style="color: var(--red); margin-top: 1.5rem">⚠ {{ errorMsg }}</p>
+    <p v-else-if="errorMsg" style="color: var(--danger); margin-top: 1.5rem">⚠ {{ errorMsg }}</p>
 
     <template v-else>
       <div class="dash__cards" style="margin-top: 1.25rem">
@@ -224,10 +226,10 @@ async function saveEdit(saleId) {
         <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0.25rem 0 1rem">
           Esto lista a todos los alumnos registrados, tengan o no una venta asociada. Marcá el estado a mano.
         </p>
-        <input v-model="studentSearch" type="text" placeholder="Buscar alumno por nombre o email…" style="margin-bottom: 1rem" />
+        <SearchToolbar v-model="ui.studentSearch" label="Buscar por nombre o email" />
         <p v-if="loadingStudents" style="opacity: 0.6">Cargando alumnos…</p>
         <p v-else-if="!filteredStudents.length">No hay alumnos que coincidan.</p>
-        <table v-else class="users__table">
+        <div v-else class="table-wrap"><table class="users__table">
           <thead>
             <tr>
               <th>Alumno</th>
@@ -258,21 +260,22 @@ async function saveEdit(saleId) {
               </td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
 
       <div class="dash__panel" style="margin-top: 1.5rem">
         <h3>Historial de ventas</h3>
-        <div style="display: flex; gap: 0.75rem; margin: 1rem 0; flex-wrap: wrap">
-          <input v-model="search" type="text" placeholder="Buscar por nombre o email…" />
+        <SearchToolbar v-model="ui.saleSearch" label="Buscar por nombre o email">
+          <template #filters>
           <select v-model="statusFilter">
             <option value="">Todos los estados</option>
             <option value="pendiente">Pendiente</option>
             <option value="pagado">Pagado</option>
             <option value="cancelado">Cancelado</option>
           </select>
-        </div>
-        <table class="users__table">
+          </template>
+        </SearchToolbar>
+        <div class="table-wrap"><table class="users__table">
           <thead>
             <tr>
               <th>Alumno</th>
@@ -339,7 +342,7 @@ async function saveEdit(saleId) {
               </td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
     </template>
 

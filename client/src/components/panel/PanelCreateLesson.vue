@@ -64,7 +64,7 @@ onMounted(loadCourses)
           </option>
           <option v-for="c in courses" :key="c.id" :value="c.id">{{ c.title }} ({{ c.level || '—' }})</option>
         </select>
-        <span v-if="loadError" style="color: var(--red); font-size: 0.8rem">{{ loadError }}</span>
+        <span v-if="loadError" style="color: var(--danger); font-size: 0.8rem">{{ loadError }}</span>
       </div>
       <div class="form-field">
         <label>Título de la lección</label>

@@ -1,5 +1,7 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import SearchToolbar from '../components/SearchToolbar.vue'
+import { useUiStore } from '../stores/ui'
+import { computed, onMounted, ref } from 'vue'
 import DashboardLayout from '../components/DashboardLayout.vue'
 import { useToastStore } from '../stores/toast'
 import { fetchAllProfiles, updateUserRole, deleteUserProfile, updatePaymentStatus } from '../services/profiles'
@@ -10,6 +12,13 @@ const profiles = ref([])
 const loading = ref(false)
 const ROLES = ['student', 'teacher', 'admin']
 const ROLE_LABELS = { student: 'Alumno', teacher: 'Docente', admin: 'Admin' }
+
+const ui = useUiStore()
+const normalize = (v) => String(v || '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
+const filtered = computed(() => {
+  const q = normalize(ui.userSearch).trim()
+  return profiles.value.filter((p) => (!ui.userRole || p.role === ui.userRole) && normalize(`${p.display_name} ${p.email}`).includes(q))
+})
 
 function isActive(profile) {
   return profile.payment_status !== 'cancelado'
@@ -78,8 +87,18 @@ onMounted(loadProfiles)
     </div>
 
     <div class="dash__panel" style="margin-top: 1.5rem">
-      <p v-if="loading" style="opacity: 0.6">Cargando…</p>
-      <table v-else style="width: 100%; border-collapse: collapse">
+      <SearchToolbar v-model="ui.userSearch" label="Buscar por nombre o email">
+        <template #filters>
+          <select v-model="ui.userRole" aria-label="Filtrar por rol">
+            <option value="">Todos los roles</option>
+            <option v-for="r in ROLES" :key="r" :value="r">{{ ROLE_LABELS[r] }}</option>
+          </select>
+        </template>
+      </SearchToolbar>
+      <p role="status" v-if="!loading && !filtered.length" class="empty">No hay usuarios con esos filtros.</p>
+      <div v-if="loading" aria-label="Cargando usuarios"><div v-for="n in 4" :key="n" class="skeleton" /></div>
+      <div v-else-if="filtered.length" class="table-wrap">
+      <table style="width: 100%; border-collapse: collapse">
         <thead>
           <tr style="text-align: left; border-bottom: 1px solid rgba(0,0,0,.08)">
             <th style="padding: 0.6rem 0; font-size: 0.75rem; letter-spacing: 0.04em; opacity: 0.6; text-transform: uppercase">
@@ -98,7 +117,7 @@ onMounted(loadProfiles)
           </tr>
         </thead>
         <tbody>
-          <tr v-for="p in profiles" :key="p.id" style="border-bottom: 1px solid rgba(0,0,0,.05)">
+          <tr v-for="p in filtered" :key="p.id" style="border-bottom: 1px solid rgba(0,0,0,.05)">
             <td style="padding: 0.75rem 0">
               <strong style="display: block; color: var(--navy)">{{ p.display_name }}</strong>
               <span style="font-size: 0.85rem; opacity: 0.6">{{ p.email }}</span>
@@ -155,6 +174,7 @@ onMounted(loadProfiles)
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
   </DashboardLayout>
 </template>

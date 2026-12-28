@@ -84,7 +84,7 @@ function optionClass(i) {
 
           <div v-if="answered" style="margin-bottom: 1rem">
             <p v-if="selected === currentQ.correct_index" style="color: #16a34a; font-weight: 600">✓ ¡Correcto!</p>
-            <p v-else style="color: var(--red); font-weight: 600">
+            <p v-else style="color: var(--danger); font-weight: 600">
               ✕ No era esa — la correcta es "{{ currentQ.options[currentQ.correct_index] }}"
             </p>
           </div>

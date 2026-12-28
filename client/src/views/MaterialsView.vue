@@ -45,7 +45,7 @@ async function open(m, action) {
 
     <div class="dash__panel" style="margin-top: 1.25rem">
       <p v-if="loading">Cargando materiales…</p>
-      <p v-else-if="errorMsg" style="color: var(--red)">{{ errorMsg }}</p>
+      <p v-else-if="errorMsg" style="color: var(--danger)">{{ errorMsg }}</p>
       <p v-else-if="!materials.length">
         Todavía no hay materiales subidos. El docente puede subir desde el Panel Docente.
       </p>

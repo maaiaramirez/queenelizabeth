@@ -9,6 +9,7 @@ import PanelEnroll from '../components/panel/PanelEnroll.vue'
 import PanelLevelTestResults from '../components/panel/PanelLevelTestResults.vue'
 import PanelActivities from '../components/panel/PanelActivities.vue'
 import PanelLevelTestQuestions from '../components/panel/PanelLevelTestQuestions.vue'
+import PanelLessonVideos from '../components/panel/PanelLessonVideos.vue'
 import { useAuthStore } from '../stores/auth'
 
 const auth = useAuthStore()
@@ -38,6 +39,10 @@ function onCourseCreated() {
 
     <div style="margin-top: 1.5rem">
       <PanelMaterials />
+    </div>
+
+    <div style="margin-top: 1.5rem">
+      <PanelLessonVideos />
     </div>
 
     <div style="margin-top: 1.5rem">

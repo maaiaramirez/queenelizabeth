@@ -28,6 +28,12 @@ const routes = [
     meta: { requiresAuth: true },
   },
   {
+    path: '/clases',
+    name: 'clases',
+    component: () => import('../views/ClasesView.vue'),
+    meta: { requiresAuth: true },
+  },
+  {
     path: '/materiales',
     name: 'materiales',
     component: () => import('../views/MaterialsView.vue'),

@@ -147,7 +147,7 @@ onMounted(load)
   </div>
 
   <p v-if="loading" style="opacity: 0.6; margin-top: 1.5rem">Cargando cursos…</p>
-  <p v-else-if="errorMsg" style="color: var(--red); margin-top: 1.5rem">⚠ {{ errorMsg }}</p>
+  <p v-else-if="errorMsg" style="color: var(--danger); margin-top: 1.5rem">⚠ {{ errorMsg }}</p>
 
   <div v-else-if="!totalCourses" class="admin-empty" style="margin-top: 1.5rem">
     📭 Todavía no hay cursos cargados. Creá el primero desde "Panel Docente".
