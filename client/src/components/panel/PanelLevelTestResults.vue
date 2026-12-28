@@ -1,13 +1,16 @@
 <script setup>
+import SearchToolbar from '../SearchToolbar.vue'
+import { useUiStore } from '../../stores/ui'
 import { computed, onMounted, ref } from 'vue'
 import { fetchAllLevelTestResults } from '../../services/levelTest'
 import { fetchAllStudents } from '../../services/profiles'
+
+const ui = useUiStore()
 
 const results = ref([])
 const students = ref([])
 const loading = ref(true)
 const errorMsg = ref('')
-const search = ref('')
 
 async function load() {
   loading.value = true
@@ -35,7 +38,7 @@ const rows = computed(() =>
 )
 
 const filteredRows = computed(() => {
-  const q = search.value.trim().toLowerCase()
+  const q = ui.testSearch.trim().toLowerCase()
   if (!q) return rows.value
   return rows.value.filter(
     (r) =>
@@ -51,14 +54,9 @@ const filteredRows = computed(() => {
     <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0.25rem 0 1rem">
       Un resultado por alumno (el test es de una sola vez).
     </p>
-    <input
-      v-model="search"
-      type="text"
-      placeholder="Buscar alumno por nombre o email…"
-      style="margin-bottom: 1rem"
-    />
+    <SearchToolbar v-model="ui.testSearch" label="Buscar por nombre o email" />
     <p v-if="loading" style="opacity: 0.6">Cargando resultados…</p>
-    <p v-else-if="errorMsg" style="color: var(--red)">⚠ {{ errorMsg }}</p>
+    <p v-else-if="errorMsg" style="color: var(--danger)">⚠ {{ errorMsg }}</p>
     <p v-else-if="!filteredRows.length">Todavía no hay resultados del test de nivel.</p>
     <table v-else class="users__table">
       <thead>

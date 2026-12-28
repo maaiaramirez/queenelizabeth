@@ -35,6 +35,7 @@ onMounted(async () => {
       .maybeSingle()
     if (error) throw error
     plan.value = data
+    if (!data) planSlug.value = '' // plan inexistente o dado de baja
   } catch (err) {
     console.error(err)
   } finally {
@@ -140,7 +141,7 @@ async function handleRegister() {
       </div>
       <div class="form-field">
         <label for="regSecretCode">Código Secreto (docentes, opcional)</label>
-        <input id="regSecretCode" v-model="secretCode" type="text" placeholder="PROFE-2026" />
+        <input id="regSecretCode" v-model="secretCode" type="text" placeholder="Solo si sos docente" />
       </div>
       <p class="form-error">{{ errorMsg }}</p>
       <p class="form-info">{{ infoMsg }}</p>

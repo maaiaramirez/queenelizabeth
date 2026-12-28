@@ -130,7 +130,7 @@ onMounted(() => {
       </div>
       <div v-if="type !== 'link'" class="form-field">
         <label>Archivo</label>
-        <FileDropzone v-model="file" hint="Hacé clic o arrastrá el PDF/archivo acá" />
+        <FileDropzone v-model="file" :busy="status === 'Subiendo…'" :error="status.startsWith('⚠') ? status : ''" :success="status.startsWith('✓') ? status : ''" hint="Hacé clic o arrastrá el PDF/archivo acá" />
       </div>
       <div v-else class="form-field">
         <label>URL externa</label>

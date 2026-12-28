@@ -3,7 +3,7 @@ import { onMounted, ref } from 'vue'
 import { useAuthStore } from '../../stores/auth'
 import { fetchRealStats } from '../../services/stats'
 import { fetchMySaleStatus } from '../../services/sales'
-import { startCheckout } from '../../services/payments'
+import { startCheckout, syncPayment } from '../../services/payments'
 import { fetchActiveActivities } from '../../services/activities'
 import ActivityGame from '../ActivityGame.vue'
 
@@ -39,7 +39,13 @@ onMounted(async () => {
   }
 
   try {
-    const sale = await fetchMySaleStatus()
+    let sale = await fetchMySaleStatus()
+    if (sale?.status === 'pendiente' && new URLSearchParams(location.search).get('pago') === 'exito') {
+      if (await syncPayment(sale.id)) {
+        sale = await fetchMySaleStatus()
+        await auth.refreshProfile()
+      }
+    }
     if (sale && sale.status === 'pendiente') pendingSale.value = sale
   } catch (err) {
     console.error(err)

@@ -1,91 +1,71 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 
 const props = defineProps({
   modelValue: { type: [File, null], default: null },
-  accept: { type: String, default: '' },
+  accept: { type: String, default: '.pdf,.doc,.docx,.ppt,.pptx,image/*,audio/*,video/*' },
   hint: { type: String, default: 'Hacé clic o arrastrá el archivo acá' },
+  maxMb: { type: Number, default: 50 },
+  busy: Boolean,
+  error: { type: String, default: '' },
+  success: { type: String, default: '' },
 })
 const emit = defineEmits(['update:modelValue'])
-
+const input = ref(null)
 const dragging = ref(false)
-const inputRef = ref(null)
+const invalid = ref('')
+const preview = ref('')
+const size = computed(() => {
+  const b = props.modelValue?.size || 0
+  return b < 1048576 ? `${Math.ceil(b / 1024)} KB` : `${(b / 1048576).toFixed(1)} MB`
+})
 
-const ICONS = {
-  pdf: '📄',
-  image: '🖼️',
-  video: '🎬',
-  audio: '🎧',
-  doc: '📝',
-  default: '📁',
-}
+const allowed = (f) => props.accept.split(',').some((a) =>
+  a.endsWith('/*') ? f.type.startsWith(a.slice(0, -1)) : f.name.toLowerCase().endsWith(a))
 
-function iconFor(file) {
-  if (!file) return ICONS.default
-  const t = file.type || ''
-  if (t.includes('pdf')) return ICONS.pdf
-  if (t.startsWith('image/')) return ICONS.image
-  if (t.startsWith('video/')) return ICONS.video
-  if (t.startsWith('audio/')) return ICONS.audio
-  if (t.includes('word') || t.includes('presentation') || t.includes('sheet')) return ICONS.doc
-  return ICONS.default
-}
-
-const icon = computed(() => (props.modelValue ? iconFor(props.modelValue) : '⬆️'))
-
-function fmtSize(bytes) {
-  if (!bytes) return ''
-  const kb = bytes / 1024
-  if (kb < 1024) return `${kb.toFixed(0)} KB`
-  return `${(kb / 1024).toFixed(1)} MB`
-}
-
-function openPicker() {
-  inputRef.value?.click()
-}
-
-function onInputChange(e) {
-  const f = e.target.files[0] || null
-  emit('update:modelValue', f)
-}
-
-function onDrop(e) {
+function pick(file) {
   dragging.value = false
-  const f = e.dataTransfer.files[0] || null
-  if (f) emit('update:modelValue', f)
+  if (!file || props.busy) return
+  invalid.value = !allowed(file) ? 'Ese formato no está permitido.'
+    : file.size > props.maxMb * 1048576 ? `El archivo supera los ${props.maxMb} MB.` : ''
+  emit('update:modelValue', invalid.value ? null : file)
+  if (input.value) input.value.value = ''
 }
 
-function clearFile(e) {
-  e.stopPropagation()
-  emit('update:modelValue', null)
-  if (inputRef.value) inputRef.value.value = ''
-}
+watch(() => props.modelValue, (f) => {
+  if (preview.value) URL.revokeObjectURL(preview.value)
+  preview.value = f?.type.startsWith('image/') ? URL.createObjectURL(f) : ''
+}, { immediate: true })
+onBeforeUnmount(() => preview.value && URL.revokeObjectURL(preview.value))
 </script>
 
 <template>
-  <div
-    class="dropzone"
-    :class="{ 'dropzone--dragging': dragging, 'dropzone--filled': modelValue }"
-    role="button"
-    tabindex="0"
-    @click="openPicker"
-    @keydown.enter="openPicker"
-    @dragover.prevent="dragging = true"
-    @dragleave.prevent="dragging = false"
-    @drop.prevent="onDrop"
-  >
-    <div class="dropzone__icon">{{ icon }}</div>
-    <div class="dropzone__body">
-      <template v-if="modelValue">
-        <div class="dropzone__title">Archivo listo</div>
-        <div class="dropzone__filename">{{ modelValue.name }} · {{ fmtSize(modelValue.size) }}</div>
-      </template>
-      <template v-else>
-        <div class="dropzone__title">{{ hint }}</div>
-        <div class="dropzone__hint">PDF, Word, imágenes, audio o video</div>
-      </template>
-    </div>
-    <button v-if="modelValue" type="button" class="dropzone__clear" title="Quitar archivo" @click="clearFile">✕</button>
-    <input ref="inputRef" class="dropzone__input" type="file" :accept="accept" @change="onInputChange" @click.stop />
+  <div class="dz" :class="{ 'dz--drag': dragging }" @dragover.prevent="dragging = true"
+    @dragleave="dragging = false" @drop.prevent="pick($event.dataTransfer.files[0])">
+    <button type="button" class="dz__pick" :disabled="busy" @click="input.click()">
+      <img v-if="preview" :src="preview" alt="" />
+      <span v-else class="dz__icon" aria-hidden="true">{{ modelValue ? '📄' : '⬆️' }}</span>
+      <span>
+        <strong>{{ modelValue ? modelValue.name : hint }}</strong>
+        <small>{{ modelValue ? `${size} · clic para reemplazar` : `PDF, Office, imágenes, audio o video. Máximo ${maxMb} MB` }}</small>
+      </span>
+    </button>
+    <button v-if="modelValue && !busy" type="button" class="btn btn--sm" @click="emit('update:modelValue', null)">Quitar</button>
+    <input ref="input" type="file" :accept="accept" hidden @change="pick($event.target.files[0])" />
+    <progress v-if="busy" aria-label="Subiendo archivo" />
+    <p v-if="invalid || error" role="alert" style="color:var(--danger)">{{ invalid || error }}</p>
+    <p v-else-if="success" role="status" style="color:var(--success)">{{ success }}</p>
   </div>
 </template>
+
+<style scoped>
+.dz { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.75rem;
+  border:2px dashed var(--border); border-radius:12px; background:var(--surface); }
+.dz--drag, .dz:focus-within { border-color:var(--accent); background:var(--gold-pale); }
+.dz__pick { flex:1 1 14rem; min-width:0; display:flex; align-items:center; gap:.9rem; padding:.5rem;
+  border:0; background:none; text-align:left; cursor:pointer; color:var(--text-dark); overflow-wrap:anywhere; }
+.dz__icon { font-size:1.8rem; }
+img { width:3.5rem; height:3.5rem; object-fit:cover; border-radius:8px; }
+strong, small { display:block; } small { color:var(--text-muted); }
+progress, p { flex-basis:100%; width:100%; margin:0; accent-color:var(--accent); }
+</style>

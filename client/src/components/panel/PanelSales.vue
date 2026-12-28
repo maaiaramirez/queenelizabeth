@@ -36,7 +36,7 @@ onMounted(load)
   <div class="dash__panel">
     <h3>Pagos</h3>
     <p v-if="loading">Cargando…</p>
-    <p v-else-if="errorMsg" style="color: var(--red)">⚠ {{ errorMsg }}</p>
+    <p v-else-if="errorMsg" style="color: var(--danger)">⚠ {{ errorMsg }}</p>
     <p v-else-if="!sales.length">Todavía no hay ventas registradas.</p>
     <table v-else class="users__table" style="margin-top: 0.75rem">
       <thead>

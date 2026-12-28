@@ -1,8 +1,13 @@
 <script setup>
-import { ref } from 'vue'
+import BrandLogo from '../components/BrandLogo.vue'
+import TestimonialCarousel from '../components/TestimonialCarousel.vue'
+import { onMounted, ref } from 'vue'
+import { useSiteStore } from '../stores/site'
 import { useAuthStore } from '../stores/auth'
 const auth = useAuthStore()
 const showSampleLesson = ref(false)
+const site = useSiteStore()
+onMounted(() => site.load())
 </script>
 
 <template>
@@ -17,11 +22,11 @@ const showSampleLesson = ref(false)
           <span>Academia Premium · Fundada en Londres</span>
         </div>
         <h1 class="hero__title">
-          Domina el inglés<br /><em>como un londinense</em>
+          Llevá el inglés<br /><em>al siguiente nivel</em>
         </h1>
         <p class="hero__subtitle">
           La única academia hispanohablante especializada en inglés británico auténtico — Received
-          Pronunciation, cultura de la BBC y tutores nativos del Reino Unido.
+          Pronunciation, cultura de la BBC. Tutores nativos y mucho más.
         </p>
         <div class="hero__actions">
           <RouterLink :to="auth.isLoggedIn ? { name: 'dashboard' } : { name: 'register' }" class="btn btn--primary btn--large">
@@ -52,7 +57,7 @@ const showSampleLesson = ref(false)
         <div class="hero__crest">
           <div class="crest__outer">
             <div class="crest__inner">
-              <span class="crest__crown" aria-hidden="true">♛</span>
+              <BrandLogo />
               <span class="crest__text">AUCTORITATE</span>
               <span class="crest__text crest__text--bottom">BRITANNIAE</span>
             </div>
@@ -88,9 +93,9 @@ const showSampleLesson = ref(false)
               <li>Entonación y ritmo del discurso formal</li>
             </ul>
           </article>
-          <article class="metod__card">
-            <div class="metod__icon" role="img" aria-label="Libros">📚</div>
-            <h3>Literatura y Medios</h3>
+          <article class="metod__card" id="holmes-wonder" aria-labelledby="holmes-wonder-title">
+            <div class="metod__icon" aria-hidden="true">📚</div>
+            <h3 id="holmes-wonder-title">Literatura y medios Holmes Wonder</h3>
             <p>
               Lecturas de Dickens, Austen y Orwell. Podcast originales de la BBC. Transcripciones del
               Parlamento. El idioma vivo en sus mejores manifestaciones.
@@ -228,7 +233,7 @@ const showSampleLesson = ref(false)
       <div class="container">
         <div class="section__header">
           <span class="section__eyebrow">Nuestro Equipo</span>
-          <h2 class="section__title">Tutores Nativos del Reino Unido</h2>
+          <h2 class="section__title">Tutores nativos y mucho más</h2>
           <p class="section__desc">
             Cada tutor es nativo del RU, con formación pedagógica certificada y pasión por transmitir la
             riqueza del inglés británico.
@@ -314,7 +319,7 @@ const showSampleLesson = ref(false)
           <span class="section__eyebrow">Sistema de Logros</span>
           <h2 class="section__title">Royal Badges</h2>
           <p class="section__desc">
-            Gana insignias reales al completar niveles, racha de práctica y hitos especiales de
+            Próximamente: insignias al completar niveles, racha de práctica y hitos especiales de
             pronunciación y cultura.
           </p>
         </div>
@@ -369,58 +374,10 @@ const showSampleLesson = ref(false)
     <section class="section testimonios" id="testimonios">
       <div class="container">
         <div class="section__header">
-          <span class="section__eyebrow">Historias Reales</span>
+          <span class="section__eyebrow">Testimonios</span>
           <h2 class="section__title">Nuestros Estudiantes Hablan</h2>
         </div>
-        <div class="test__grid">
-          <div class="test__card">
-            <div class="test__stars" aria-label="Calificación de 5 estrellas">★★★★★</div>
-            <blockquote class="test__quote">
-              "Después de 6 meses con Queen Elizabeth, conseguí el trabajo de mis sueños en una firma de
-              abogados con sede en Londres. Mi entrevistador dijo que mi inglés era 'impeccably
-              British'."
-            </blockquote>
-            <div class="test__author">
-              <div class="test__avatar test__avatar--1"></div>
-              <div>
-                <strong>Valentina Ríos</strong>
-                <span>Bogotá, Colombia · Nivel C1</span>
-              </div>
-            </div>
-            <div class="test__badge-earned"><span role="img" aria-label="Trofeo">🏆</span> Royal Scholar Badge</div>
-          </div>
-          <div class="test__card test__card--featured">
-            <div class="test__stars" aria-label="Calificación de 5 estrellas">★★★★★</div>
-            <blockquote class="test__quote">
-              "La diferencia con otras academias es abismal. Aquí aprendes el inglés que realmente se
-              habla en la BBC, en el Parlamento y en las universidades más prestigiosas del mundo."
-            </blockquote>
-            <div class="test__author">
-              <div class="test__avatar test__avatar--2"></div>
-              <div>
-                <strong>Andrés Morales</strong>
-                <span>Ciudad de México · Nivel B2</span>
-              </div>
-            </div>
-            <div class="test__badge-earned"><span role="img" aria-label="Micrófono">🎙️</span> The Orator Badge</div>
-          </div>
-          <div class="test__card">
-            <div class="test__stars" aria-label="Calificación de 5 estrellas">★★★★★</div>
-            <blockquote class="test__quote">
-              "Mis hijos estudian con Queen Elizabeth desde nivel A1. La tutora Eleanor es
-              extraordinaria — los niños aman cada clase y ya pueden ver películas en inglés sin
-              subtítulos."
-            </blockquote>
-            <div class="test__author">
-              <div class="test__avatar test__avatar--3"></div>
-              <div>
-                <strong>Luciana Fernández</strong>
-                <span>Buenos Aires, Argentina · Nivel A2/B1</span>
-              </div>
-            </div>
-            <div class="test__badge-earned"><span role="img" aria-label="Brote verde">🌱</span> The Newcomer Badge</div>
-          </div>
-        </div>
+        <TestimonialCarousel />
       </div>
     </section>
 
@@ -436,41 +393,20 @@ const showSampleLesson = ref(false)
           </p>
           <div class="cta__plans">
             <div class="plan__card">
-              <h3 class="plan__name">Explorer</h3>
-              <div class="plan__price"><span>$</span>29<span>/mes</span></div>
+              <h3 class="plan__name">Plan 2 horas</h3>
+              <div class="plan__price"><span>$</span>{{ site.price('explorer') }}</div>
               <ul class="plan__features">
-                <li>✓ Acceso a niveles A1–B1</li>
-                <li>✓ Biblioteca de audio RP</li>
-                <li>✓ 2 sesiones de tutoría/mes</li>
-                <li>✓ Royal Badges básicos</li>
+                <li>✓ 2 horas de clase</li>
               </ul>
-              <RouterLink :to="{ name: 'register', query: { plan: 'explorer' } }" class="btn btn--plan">Empezar Gratis</RouterLink>
+              <RouterLink :to="{ name: 'register', query: { plan: 'explorer' } }" class="btn  btn--plan">Elegir 2 horas</RouterLink>
             </div>
             <div class="plan__card plan__card--featured">
-              <div class="plan__badge-featured">⭐ Más Popular</div>
-              <h3 class="plan__name">Scholar</h3>
-              <div class="plan__price"><span>$</span>59<span>/mes</span></div>
+              <h3 class="plan__name">Plan 4 horas</h3>
+              <div class="plan__price"><span>$</span>{{ site.price('scholar') }}</div>
               <ul class="plan__features">
-                <li>✓ Acceso completo A1–C2</li>
-                <li>✓ Biblioteca BBC + Literatura</li>
-                <li>✓ 8 sesiones de tutoría/mes</li>
-                <li>✓ Todos los Royal Badges</li>
-                <li>✓ Reconocimiento de voz RP</li>
-                <li>✓ Foro de comunidad</li>
+                <li>✓ 4 horas de clase</li>
               </ul>
-              <RouterLink :to="{ name: 'register', query: { plan: 'scholar' } }" class="btn btn--primary btn--plan">Unirme al Scholar</RouterLink>
-            </div>
-            <div class="plan__card">
-              <h3 class="plan__name">Royal</h3>
-              <div class="plan__price"><span>$</span>99<span>/mes</span></div>
-              <ul class="plan__features">
-                <li>✓ Todo lo de Scholar</li>
-                <li>✓ Tutor dedicado personal</li>
-                <li>✓ Sesiones ilimitadas 1-a-1</li>
-                <li>✓ Certificado con sello real</li>
-                <li>✓ Prioridad en grupos small</li>
-              </ul>
-              <RouterLink :to="{ name: 'register', query: { plan: 'royal' } }" class="btn btn--plan btn--gold">Acceso Royal</RouterLink>
+              <RouterLink :to="{ name: 'register', query: { plan: 'scholar' } }" class="btn btn--primary btn--plan">Elegir 4 horas</RouterLink>
             </div>
           </div>
           <p class="cta__guarantee">🔒 Garantía de 30 días. Sin compromisos anuales. Cancela cuando quieras.</p>
@@ -513,7 +449,9 @@ const showSampleLesson = ref(false)
             <a href="#">Centro de Ayuda</a>
             <RouterLink to="/terminos">Términos de Uso</RouterLink>
             <RouterLink to="/privacidad">Privacidad</RouterLink>
-            <a href="#">Contacto</a>
+            <a v-if="site.whatsappUrl" :href="site.whatsappUrl" target="_blank" rel="noopener">WhatsApp</a>
+            <a v-if="site.settings.phone" :href="`tel:${site.settings.phone}`">{{ site.settings.phone }}</a>
+            <a v-if="site.settings.email" :href="`mailto:${site.settings.email}`">{{ site.settings.email }}</a>
           </div>
         </div>
         <div class="footer__bottom">

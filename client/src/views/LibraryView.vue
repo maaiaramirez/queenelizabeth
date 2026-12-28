@@ -270,7 +270,7 @@ onMounted(render)
       </label>
       <div style="margin-top: 0.9rem">
         <span style="display: block; font-size: 0.82rem; color: var(--text-mid); font-weight: 600; margin-bottom: 0.4rem">Archivo</span>
-        <FileDropzone v-model="uploadFile" hint="Hacé clic o arrastrá el archivo acá" />
+        <FileDropzone v-model="uploadFile" :busy="uploadBusy" hint="Hacé clic o arrastrá el archivo acá" />
       </div>
       <label
         >Asociar a lección (opcional, ID)

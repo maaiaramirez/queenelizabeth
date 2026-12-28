@@ -1,0 +1,45 @@
+/* Paleta violeta / lila / beige. Redefine los tokens existentes, así se aplica a toda la app */
+:root {
+  --navy:#2E1457; --navy-deep:#1F0C3D; --navy-mid:#3D1D70; --navy-light:#5B2C9D;
+  --red:#6D28D9; --red-hover:#5B21B6;
+  --gold:#C4B5FD; --gold-light:#DDD6FE; --gold-pale:#EDE9FE;
+  --ivory:#F7F1E6; --ivory-dark:#EDE4D3; --surface:#FFFDF9; --border:#DCD0E8;
+  --text-dark:#2E1457; --text-mid:#4B3B66; --text-muted:#685A80;
+  --accent:#6D28D9; --danger:#B42318; --success:#166534;
+  --focus:0 0 0 3px rgba(124,58,237,.35);
+  --shadow-sm:0 2px 8px rgba(46,20,87,.08); --shadow-md:0 6px 24px rgba(46,20,87,.12);
+}
+/* Lila claro no contrasta sobre fondos claros */
+.section__eyebrow,.dash__card-value,.panel__header a,.tutor__tags span,.test__badge-earned,.test__stars,
+.level__xp,.lesson__status--progress,.sale-status--pendiente { color:var(--accent); }
+:focus-visible { outline:2px solid #7C3AED; outline-offset:2px; }
+
+.dashboard { grid-template-columns:260px minmax(0,1fr); }
+.dash__main { padding:0; overflow:visible; min-width:0; }
+.dash__content { padding:2rem clamp(1rem,3vw,2.5rem); max-width:80rem; animation:fade .2s ease; }
+@keyframes fade { from { opacity:0 } }
+.topbar { position:sticky; top:64px; z-index:20; display:flex; align-items:center; gap:.75rem;
+  padding:.7rem clamp(1rem,3vw,2.5rem); background:var(--surface); border-bottom:1px solid var(--border); }
+.topbar__title { font-weight:600; color:var(--navy); margin-right:auto; }
+.topbar__badge { background:var(--gold-pale); color:var(--navy); border-radius:99px; padding:.2rem .7rem; font-size:.8rem; }
+.topbar__menu,.backdrop { display:none; }
+.sidebar__group { margin:1rem 0 .25rem; font-size:.75rem; color:var(--gold); }
+.sidebar__link { color:rgba(255,255,255,.8); }
+.dash__panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow-sm); }
+.table-wrap { overflow-x:auto; } .table-wrap table { min-width:38rem; }
+.empty { text-align:center; padding:2rem; border:1px dashed var(--border); border-radius:12px; color:var(--text-muted); }
+.skeleton { height:3rem; margin:.5rem 0; border-radius:8px; background:var(--ivory-dark); animation:pulse 1s ease infinite alternate; }
+@keyframes pulse { to { opacity:.4 } }
+
+@media (max-width:768px) {
+  .dashboard { grid-template-columns:minmax(0,1fr); }
+  .sidebar { display:flex; position:fixed; z-index:150; left:0; top:64px; width:min(280px,85vw);
+    height:calc(100dvh - 64px); visibility:hidden; transform:translateX(-100%); transition:transform .2s,visibility .2s; }
+  .sidebar.is-open { visibility:visible; transform:none; }
+  .backdrop { display:block; position:fixed; inset:64px 0 0; z-index:140; background:rgba(31,12,61,.55); border:0; }
+  .topbar__menu { display:inline-flex; }
+}
+@media (prefers-reduced-motion:reduce) { .dash__content,.skeleton { animation:none; } .sidebar { transition:none; } }
+
+.sidebar .btn { color:#fff; border-color:rgba(255,255,255,.35); }
+.topbar .btn { color:var(--navy); border-color:var(--border); }

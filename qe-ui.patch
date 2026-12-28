@@ -1,0 +1,2617 @@
+diff --git a/.github/workflows/static.yml b/.github/workflows/static.yml
+deleted file mode 100644
+index 460f782..0000000
+--- a/.github/workflows/static.yml
++++ /dev/null
+@@ -1,43 +0,0 @@
+-# Simple workflow for deploying static content to GitHub Pages
+-name: Deploy static content to Pages
+-
+-on:
+-  # Runs on pushes targeting the default branch
+-  push:
+-    branches: ["main"]
+-
+-  # Allows you to run this workflow manually from the Actions tab
+-  workflow_dispatch:
+-
+-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+-permissions:
+-  contents: read
+-  pages: write
+-  id-token: write
+-
+-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+-concurrency:
+-  group: "pages"
+-  cancel-in-progress: false
+-
+-jobs:
+-  # Single deploy job since we're just deploying
+-  deploy:
+-    environment:
+-      name: github-pages
+-      url: ${{ steps.deployment.outputs.page_url }}
+-    runs-on: ubuntu-latest
+-    steps:
+-      - name: Checkout
+-        uses: actions/checkout@v4
+-      - name: Setup Pages
+-        uses: actions/configure-pages@v5
+-      - name: Upload artifact
+-        uses: actions/upload-pages-artifact@v3
+-        with:
+-          # Upload entire repository
+-          path: '.'
+-      - name: Deploy to GitHub Pages
+-        id: deployment
+-        uses: actions/deploy-pages@v5
+diff --git a/client/src/assets/app.css b/client/src/assets/app.css
+index ab3548e..e79732b 100644
+--- a/client/src/assets/app.css
++++ b/client/src/assets/app.css
+@@ -36,7 +36,7 @@
+ .form-field input,
+ .form-field select {
+   padding: 0.65rem 0.85rem;
+-  border: 1px solid rgba(11, 26, 58, 0.2);
++  border: 1px solid rgba(46,20,87, 0.2);
+   border-radius: 8px;
+   font-family: inherit;
+   font-size: 0.9rem;
+diff --git a/client/src/assets/brand/README.md b/client/src/assets/brand/README.md
+new file mode 100644
+index 0000000..0504295
+--- /dev/null
++++ b/client/src/assets/brand/README.md
+@@ -0,0 +1 @@
++Copiar acá `logoqueen.jpeg` (nombre exacto, en minúsculas; ideal cuadrado, menos de 100 KB).
+diff --git a/client/src/assets/styles.css b/client/src/assets/styles.css
+index eb568f7..4584267 100644
+--- a/client/src/assets/styles.css
++++ b/client/src/assets/styles.css
+@@ -20,9 +20,9 @@
+   --text-mid:    #3D4F6E;
+   --text-muted:  #7A8BA8;
+   --border:      #D6CEBE;
+-  --shadow-sm:   0 2px 8px rgba(13,27,62,.08);
+-  --shadow-md:   0 6px 24px rgba(13,27,62,.12);
+-  --shadow-lg:   0 16px 48px rgba(13,27,62,.18);
++  --shadow-sm:   0 2px 8px rgba(46,20,87,.08);
++  --shadow-md:   0 6px 24px rgba(46,20,87,.12);
++  --shadow-lg:   0 16px 48px rgba(46,20,87,.18);
+   --radius-sm:   6px;
+   --radius-md:   12px;
+   --radius-lg:   20px;
+@@ -53,9 +53,9 @@ a { text-decoration: none; color: inherit; }
+ ══════════════════════════════════════════ */
+ .nav {
+   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+-  background: rgba(13,27,62,.96);
++  background: rgba(46,20,87,.96);
+   backdrop-filter: blur(12px);
+-  border-bottom: 1px solid rgba(201,168,76,.2);
++  border-bottom: 1px solid rgba(196,181,253,.2);
+   transition: var(--transition);
+ }
+ .nav__inner {
+@@ -112,12 +112,12 @@ a { text-decoration: none; color: inherit; }
+ .btn--primary {
+   background: var(--red); color: var(--white);
+   border-color: var(--red);
+-  box-shadow: 0 4px 16px rgba(200,16,46,.3);
++  box-shadow: 0 4px 16px rgba(109,40,217,.3);
+ }
+ .btn--primary:hover {
+   background: var(--red-hover); border-color: var(--red-hover);
+   transform: translateY(-1px);
+-  box-shadow: 0 6px 24px rgba(200,16,46,.4);
++  box-shadow: 0 6px 24px rgba(109,40,217,.4);
+ }
+ .btn--ghost {
+   background: transparent; color: var(--white);
+@@ -139,7 +139,7 @@ a { text-decoration: none; color: inherit; }
+ .btn--gold {
+   background: var(--gold); color: var(--navy-deep);
+   border-color: var(--gold);
+-  box-shadow: 0 4px 16px rgba(201,168,76,.3);
++  box-shadow: 0 4px 16px rgba(196,181,253,.3);
+ }
+ .btn--gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+ .btn--outline-navy {
+@@ -173,7 +173,7 @@ a { text-decoration: none; color: inherit; }
+   display: flex; flex-direction: column; gap: .6rem;
+   transition: var(--transition);
+ }
+-.admin-course-card:hover { box-shadow: var(--shadow-sm); border-color: rgba(201,168,76,.4); }
++.admin-course-card:hover { box-shadow: var(--shadow-sm); border-color: rgba(196,181,253,.4); }
+ .admin-course-card__title { font-weight: 600; font-size: .9rem; color: var(--navy); line-height: 1.3; }
+ .admin-course-card select {
+   width: 100%; padding: .45rem .6rem; font-size: .8rem;
+@@ -196,7 +196,7 @@ a { text-decoration: none; color: inherit; }
+   background: transparent; border: 1px solid var(--border); color: var(--red);
+   border-radius: var(--radius-sm); padding: .3rem .6rem; font-size: .72rem; cursor: pointer;
+ }
+-.enrolled-row button:hover { border-color: var(--red); background: rgba(200,16,46,.06); }
++.enrolled-row button:hover { border-color: var(--red); background: rgba(109,40,217,.06); }
+ .btn--large { padding: .85rem 2.2rem; font-size: 1rem; }
+ .btn--sm { padding: .4rem .9rem; font-size: .8rem; }
+ .btn--audio {
+@@ -213,8 +213,8 @@ a { text-decoration: none; color: inherit; }
+   animation: pulse-recording 1s infinite;
+ }
+ @keyframes pulse-recording {
+-  0%,100% { box-shadow: 0 0 0 0 rgba(201,168,76,.5); }
+-  50% { box-shadow: 0 0 0 8px rgba(201,168,76,0); }
++  0%,100% { box-shadow: 0 0 0 0 rgba(196,181,253,.5); }
++  50% { box-shadow: 0 0 0 8px rgba(196,181,253,0); }
+ }
+ 
+ /* ══════════════════════════════════════════
+@@ -259,8 +259,8 @@ a { text-decoration: none; color: inherit; }
+ .hero__bg-pattern {
+   position: absolute; inset: 0;
+   background-image:
+-    repeating-linear-gradient(45deg, rgba(201,168,76,.03) 0px, rgba(201,168,76,.03) 1px, transparent 1px, transparent 40px),
+-    repeating-linear-gradient(-45deg, rgba(201,168,76,.03) 0px, rgba(201,168,76,.03) 1px, transparent 1px, transparent 40px);
++    repeating-linear-gradient(45deg, rgba(196,181,253,.03) 0px, rgba(196,181,253,.03) 1px, transparent 1px, transparent 40px),
++    repeating-linear-gradient(-45deg, rgba(196,181,253,.03) 0px, rgba(196,181,253,.03) 1px, transparent 1px, transparent 40px);
+   pointer-events: none;
+ }
+ .hero__content {
+@@ -314,8 +314,8 @@ a { text-decoration: none; color: inherit; }
+ .hero__crest { text-align: center; }
+ .crest__outer {
+   width: 320px; height: 320px; border-radius: 50%;
+-  background: radial-gradient(circle, rgba(201,168,76,.12) 0%, transparent 70%);
+-  border: 1px solid rgba(201,168,76,.2);
++  background: radial-gradient(circle, rgba(196,181,253,.12) 0%, transparent 70%);
++  border: 1px solid rgba(196,181,253,.2);
+   display: flex; align-items: center; justify-content: center;
+   animation: crest-pulse 4s ease-in-out infinite;
+   position: relative;
+@@ -323,12 +323,12 @@ a { text-decoration: none; color: inherit; }
+ .crest__outer::before {
+   content: '';
+   position: absolute; inset: -16px; border-radius: 50%;
+-  border: 1px solid rgba(201,168,76,.08);
++  border: 1px solid rgba(196,181,253,.08);
+ }
+ .crest__outer::after {
+   content: '';
+   position: absolute; inset: -32px; border-radius: 50%;
+-  border: 1px solid rgba(201,168,76,.04);
++  border: 1px solid rgba(196,181,253,.04);
+ }
+ .crest__inner {
+   display: flex; flex-direction: column; align-items: center;
+@@ -336,24 +336,24 @@ a { text-decoration: none; color: inherit; }
+ }
+ .crest__crown {
+   font-size: 4rem; color: var(--gold);
+-  filter: drop-shadow(0 0 20px rgba(201,168,76,.6));
++  filter: drop-shadow(0 0 20px rgba(196,181,253,.6));
+   animation: crown-glow 3s ease-in-out infinite alternate;
+ }
+ .crest__text {
+   font-family: var(--font-serif); font-size: .75rem; letter-spacing: .18em;
+-  color: rgba(201,168,76,.7); text-transform: uppercase;
++  color: rgba(196,181,253,.7); text-transform: uppercase;
+ }
+ .crest__ribbon {
+   margin-top: 1.5rem; font-size: .78rem; letter-spacing: .12em;
+   color: rgba(255,255,255,.35); text-transform: uppercase;
+ }
+ @keyframes crest-pulse {
+-  0%,100% { box-shadow: 0 0 40px rgba(201,168,76,.1); }
+-  50% { box-shadow: 0 0 80px rgba(201,168,76,.2); }
++  0%,100% { box-shadow: 0 0 40px rgba(196,181,253,.1); }
++  50% { box-shadow: 0 0 80px rgba(196,181,253,.2); }
+ }
+ @keyframes crown-glow {
+-  from { filter: drop-shadow(0 0 12px rgba(201,168,76,.4)); }
+-  to   { filter: drop-shadow(0 0 28px rgba(201,168,76,.8)); }
++  from { filter: drop-shadow(0 0 12px rgba(196,181,253,.4)); }
++  to   { filter: drop-shadow(0 0 28px rgba(196,181,253,.8)); }
+ }
+ 
+ /* ══════════════════════════════════════════
+@@ -380,7 +380,7 @@ a { text-decoration: none; color: inherit; }
+ .metod__card--featured {
+   grid-column: span 1;
+   background: var(--navy-deep);
+-  border-color: rgba(201,168,76,.3);
++  border-color: rgba(196,181,253,.3);
+   color: var(--white);
+ }
+ .metod__card--featured h3 { color: var(--gold); }
+@@ -413,7 +413,7 @@ a { text-decoration: none; color: inherit; }
+   background: var(--navy-deep);
+   border-radius: var(--radius-lg);
+   padding: 3rem;
+-  border: 1px solid rgba(201,168,76,.15);
++  border: 1px solid rgba(196,181,253,.15);
+ }
+ .compare__title {
+   font-family: var(--font-serif); font-size: 1.4rem;
+@@ -436,7 +436,7 @@ a { text-decoration: none; color: inherit; }
+   font-family: var(--font-serif); font-style: italic;
+ }
+ .compare__col--uk .compare__row {
+-  background: rgba(201,168,76,.1);
++  background: rgba(196,181,253,.1);
+   color: var(--gold-light);
+ }
+ .compare__col--us .compare__row {
+@@ -474,15 +474,15 @@ a { text-decoration: none; color: inherit; }
+ .nivel__item:hover .nivel__badge {
+   background: var(--navy-light);
+   border-color: var(--gold);
+-  box-shadow: 0 0 0 4px rgba(201,168,76,.2);
++  box-shadow: 0 0 0 4px rgba(196,181,253,.2);
+ }
+ .nivel__badge--crown {
+   background: var(--navy-deep);
+   border-color: var(--gold);
+   color: var(--gold);
+   font-size: .85rem;
+-  box-shadow: 0 0 0 4px rgba(201,168,76,.15),
+-              0 4px 16px rgba(201,168,76,.3);
++  box-shadow: 0 0 0 4px rgba(196,181,253,.15),
++              0 4px 16px rgba(196,181,253,.3);
+ }
+ .nivel__info h4 {
+   font-family: var(--font-serif); font-size: .9rem; color: var(--navy);
+@@ -537,7 +537,7 @@ a { text-decoration: none; color: inherit; }
+   z-index: -1;
+ }
+ .tutor__avatar--1 { background: var(--navy-light); }
+-.tutor__avatar--2 { background: #2D5A8E; }
++.tutor__avatar--2 { background: #6D28D9; }
+ .tutor__avatar--3 { background: #1B4A6B; }
+ .tutor__avatar--4 { background: #0E2F5A; }
+ .tutor__flag {
+@@ -574,7 +574,7 @@ a { text-decoration: none; color: inherit; }
+ }
+ .badges-preview::before {
+   content: ''; position: absolute; inset: 0;
+-  background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,.08) 0%, transparent 60%);
++  background: radial-gradient(ellipse at 50% 0%, rgba(196,181,253,.08) 0%, transparent 60%);
+ }
+ .badges-preview .section__title { color: var(--white); }
+ .badges-preview .section__desc { color: rgba(255,255,255,.6); }
+@@ -607,19 +607,19 @@ a { text-decoration: none; color: inherit; }
+ }
+ .badge__medal--gold {
+   background: radial-gradient(circle, var(--gold-light), var(--gold));
+-  box-shadow: 0 4px 20px rgba(201,168,76,.6), inset 0 1px 0 rgba(255,255,255,.3);
++  box-shadow: 0 4px 20px rgba(196,181,253,.6), inset 0 1px 0 rgba(255,255,255,.3);
+ }
+ .badge__item:hover .badge__medal {
+-  box-shadow: 0 8px 32px rgba(201,168,76,.5);
++  box-shadow: 0 8px 32px rgba(196,181,253,.5);
+ }
+ .badge__medal::after {
+   content: attr(data-rings);
+   position: absolute; inset: -6px; border-radius: 50%;
+-  border: 2px solid rgba(201,168,76,.25);
++  border: 2px solid rgba(196,181,253,.25);
+ }
+ .badge__medal--gold::after {
+-  border-color: rgba(201,168,76,.4);
+-  box-shadow: 0 0 0 4px rgba(201,168,76,.08);
++  border-color: rgba(196,181,253,.4);
++  box-shadow: 0 0 0 4px rgba(196,181,253,.08);
+ }
+ .badge__name {
+   font-family: var(--font-serif); font-size: .9rem;
+@@ -638,7 +638,7 @@ a { text-decoration: none; color: inherit; }
+   color: var(--gold-pale); font-size: .75rem;
+   padding: .4rem .8rem; border-radius: var(--radius-sm);
+   white-space: nowrap;
+-  border: 1px solid rgba(201,168,76,.25);
++  border: 1px solid rgba(196,181,253,.25);
+   opacity: 0; pointer-events: none;
+   transition: var(--transition);
+ }
+@@ -663,7 +663,7 @@ a { text-decoration: none; color: inherit; }
+ }
+ .test__card--featured {
+   background: var(--navy-deep);
+-  border-color: rgba(201,168,76,.25);
++  border-color: rgba(196,181,253,.25);
+ }
+ .test__card--featured blockquote,
+ .test__card--featured strong { color: var(--white); }
+@@ -684,7 +684,7 @@ blockquote { quotes: none; }
+   flex-shrink: 0;
+ }
+ .test__avatar--1 { background: linear-gradient(135deg, var(--navy-light), var(--navy)); }
+-.test__avatar--2 { background: linear-gradient(135deg, #2D5A8E, var(--navy-deep)); }
++.test__avatar--2 { background: linear-gradient(135deg, #6D28D9, var(--navy-deep)); }
+ .test__avatar--3 { background: linear-gradient(135deg, var(--red), var(--red-hover)); }
+ .test__author strong {
+   display: block; font-size: .9rem; color: var(--text-dark);
+@@ -705,7 +705,7 @@ blockquote { quotes: none; }
+ .cta__crown {
+   display: block; font-size: 3rem; color: var(--gold);
+   margin-bottom: 1rem;
+-  filter: drop-shadow(0 4px 12px rgba(201,168,76,.4));
++  filter: drop-shadow(0 4px 12px rgba(196,181,253,.4));
+ }
+ .cta__title {
+   font-family: var(--font-serif);
+@@ -779,7 +779,7 @@ blockquote { quotes: none; }
+ ══════════════════════════════════════════ */
+ .footer {
+   background: var(--navy-deep);
+-  border-top: 1px solid rgba(201,168,76,.15);
++  border-top: 1px solid rgba(196,181,253,.15);
+   padding: 5rem 0 2.5rem;
+ }
+ .footer__inner {
+@@ -804,7 +804,7 @@ blockquote { quotes: none; }
+   transition: var(--transition);
+ }
+ .footer__social a:hover {
+-  background: rgba(201,168,76,.2); border-color: var(--gold);
++  background: rgba(196,181,253,.2); border-color: var(--gold);
+   color: var(--gold);
+ }
+ .footer__links { display: flex; flex-direction: column; gap: .6rem; }
+@@ -840,7 +840,7 @@ blockquote { quotes: none; }
+ }
+ .sidebar {
+   background: var(--navy-deep);
+-  border-right: 1px solid rgba(201,168,76,.1);
++  border-right: 1px solid rgba(196,181,253,.1);
+   display: flex; flex-direction: column;
+   position: sticky; top: 64px; height: calc(100vh - 64px);
+   overflow-y: auto; padding: 1.5rem;
+@@ -875,7 +875,7 @@ blockquote { quotes: none; }
+   color: rgba(255,255,255,.9);
+ }
+ .sidebar__link--active {
+-  background: rgba(201,168,76,.12);
++  background: rgba(196,181,253,.12);
+   color: var(--gold);
+   border-left: 2px solid var(--gold);
+ }
+@@ -883,8 +883,8 @@ blockquote { quotes: none; }
+ .sidebar__streak {
+   display: flex; align-items: flex-start; gap: .75rem;
+   margin-top: 1.5rem; padding: 1rem;
+-  background: rgba(200,16,46,.1);
+-  border: 1px solid rgba(200,16,46,.2);
++  background: rgba(109,40,217,.1);
++  border: 1px solid rgba(109,40,217,.2);
+   border-radius: var(--radius-md);
+ }
+ .streak__flame { font-size: 1.5rem; }
+@@ -1013,7 +1013,7 @@ blockquote { quotes: none; }
+   background: var(--ivory); border-color: var(--gold);
+ }
+ .lesson__item--active {
+-  background: rgba(201,168,76,.06); border-color: rgba(201,168,76,.3);
++  background: rgba(196,181,253,.06); border-color: rgba(196,181,253,.3);
+ }
+ .lesson__thumb { font-size: 1.4rem; flex-shrink: 0; }
+ .lesson__info { flex: 1; }
+@@ -1029,8 +1029,8 @@ blockquote { quotes: none; }
+   padding: .2rem .6rem; border-radius: 99px;
+   flex-shrink: 0;
+ }
+-.lesson__status--progress { background: rgba(201,168,76,.1); color: var(--gold); }
+-.lesson__status--new { background: rgba(200,16,46,.1); color: var(--red); }
++.lesson__status--progress { background: rgba(196,181,253,.1); color: var(--gold); }
++.lesson__status--new { background: rgba(109,40,217,.1); color: var(--red); }
+ .lesson__status--done { background: rgba(34,197,94,.1); color: #16a34a; }
+ 
+ /* Live List */
+@@ -1040,7 +1040,7 @@ blockquote { quotes: none; }
+   padding: .75rem; border-radius: var(--radius-sm);
+   border: 1px solid var(--border);
+ }
+-.live__item--today { background: rgba(200,16,46,.03); border-color: rgba(200,16,46,.2); }
++.live__item--today { background: rgba(109,40,217,.03); border-color: rgba(109,40,217,.2); }
+ .live__time {
+   font-size: .7rem; font-weight: 700; letter-spacing: .06em;
+   color: var(--text-muted); min-width: 60px;
+@@ -1074,7 +1074,7 @@ blockquote { quotes: none; }
+   background: radial-gradient(circle, var(--gold-light), var(--gold));
+   display: flex; align-items: center; justify-content: center;
+   font-size: 1.4rem;
+-  box-shadow: 0 3px 10px rgba(201,168,76,.4);
++  box-shadow: 0 3px 10px rgba(196,181,253,.4);
+ }
+ .mybadge__medal.locked {
+   background: var(--border); box-shadow: none;
+@@ -1099,7 +1099,7 @@ blockquote { quotes: none; }
+   padding: 2rem 1.5rem;
+   position: sticky; top: 64px; height: calc(100vh - 64px);
+   overflow-y: auto;
+-  border-right: 1px solid rgba(201,168,76,.1);
++  border-right: 1px solid rgba(196,181,253,.1);
+ }
+ .lesson__back {
+   background: none; border: none; cursor: pointer;
+@@ -1113,7 +1113,7 @@ blockquote { quotes: none; }
+ .lesson__level-tag {
+   display: inline-block; font-size: .72rem; font-weight: 600;
+   letter-spacing: .08em; text-transform: uppercase;
+-  color: var(--gold); background: rgba(201,168,76,.1);
++  color: var(--gold); background: rgba(196,181,253,.1);
+   padding: .25rem .6rem; border-radius: 99px;
+   margin-bottom: .75rem;
+ }
+@@ -1134,7 +1134,7 @@ blockquote { quotes: none; }
+ .outline__item:hover { background: rgba(255,255,255,.05); color: rgba(255,255,255,.8); }
+ .outline__item--done { color: rgba(255,255,255,.65); }
+ .outline__item--active {
+-  background: rgba(201,168,76,.1);
++  background: rgba(196,181,253,.1);
+   color: var(--gold);
+ }
+ .outline__num {
+@@ -1144,7 +1144,7 @@ blockquote { quotes: none; }
+   font-size: .75rem; flex-shrink: 0;
+ }
+ .outline__item--done .outline__num { background: rgba(34,197,94,.2); color: #4ade80; }
+-.outline__item--active .outline__num { background: rgba(201,168,76,.2); color: var(--gold); }
++.outline__item--active .outline__num { background: rgba(196,181,253,.2); color: var(--gold); }
+ .lesson__progress-info { margin-top: auto; }
+ .lesson__progress-label {
+   display: flex; justify-content: space-between;
+@@ -1252,12 +1252,12 @@ blockquote { quotes: none; }
+ }
+ .vowel__cell {
+   background: rgba(255,255,255,.06);
+-  border: 1px solid rgba(201,168,76,.15);
++  border: 1px solid rgba(196,181,253,.15);
+   border-radius: var(--radius-sm); padding: .75rem .5rem;
+   text-align: center; transition: var(--transition);
+   cursor: pointer;
+ }
+-.vowel__cell:hover { background: rgba(201,168,76,.1); border-color: var(--gold); }
++.vowel__cell:hover { background: rgba(196,181,253,.1); border-color: var(--gold); }
+ .vowel__symbol {
+   display: block; font-family: monospace;
+   font-size: 1.2rem; color: var(--gold); font-weight: 700;
+@@ -1281,7 +1281,7 @@ blockquote { quotes: none; }
+ }
+ .grammar__btn:hover { border-color: var(--navy); }
+ .grammar__btn.correct-ans { background: rgba(34,197,94,.1); border-color: #16a34a; color: #16a34a; pointer-events: none; }
+-.grammar__btn.wrong-ans { background: rgba(200,16,46,.1); border-color: var(--red); color: var(--red); pointer-events: none; }
++.grammar__btn.wrong-ans { background: rgba(109,40,217,.1); border-color: var(--red); color: var(--red); pointer-events: none; }
+ .grammar__explanation {
+   margin-top: 1rem; padding: .75rem 1rem;
+   background: rgba(34,197,94,.06); border-left: 3px solid #16a34a;
+@@ -1323,7 +1323,7 @@ blockquote { quotes: none; }
+ .culture__tip-footer {
+   font-size: .85rem; color: var(--text-mid);
+   padding: .75rem 1rem;
+-  background: rgba(201,168,76,.07);
++  background: rgba(196,181,253,.07);
+   border-radius: var(--radius-sm);
+ }
+ .culture__tip-footer span { font-weight: 700; color: var(--gold); }
+@@ -1332,7 +1332,7 @@ blockquote { quotes: none; }
+ .lesson__complete {
+   margin-top: 3rem; text-align: center;
+   padding: 3rem; background: var(--navy-deep);
+-  border-radius: var(--radius-lg); border: 1px solid rgba(201,168,76,.3);
++  border-radius: var(--radius-lg); border: 1px solid rgba(196,181,253,.3);
+   animation: fadeIn .5s ease;
+ }
+ @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@@ -1341,7 +1341,7 @@ blockquote { quotes: none; }
+   background: radial-gradient(circle, var(--gold-light), var(--gold));
+   display: flex; align-items: center; justify-content: center;
+   margin: 0 auto 1.25rem;
+-  box-shadow: 0 0 32px rgba(201,168,76,.5);
++  box-shadow: 0 0 32px rgba(196,181,253,.5);
+   animation: seal-appear .5s cubic-bezier(.175,.885,.32,1.275) both;
+ }
+ @keyframes seal-appear {
+@@ -1384,7 +1384,7 @@ blockquote { quotes: none; }
+   position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+   background: var(--navy-deep); color: var(--white);
+   padding: .85rem 1.5rem; border-radius: var(--radius-md);
+-  border: 1px solid rgba(201,168,76,.3);
++  border: 1px solid rgba(196,181,253,.3);
+   font-size: .875rem; box-shadow: var(--shadow-lg);
+   transform: translateY(100px); opacity: 0;
+   transition: all .35s cubic-bezier(.4,0,.2,1);
+@@ -1404,7 +1404,7 @@ blockquote { quotes: none; }
+ .badge__modal.open { opacity: 1; pointer-events: auto; }
+ .badge__modal-inner {
+   background: var(--navy-deep);
+-  border: 1px solid rgba(201,168,76,.3);
++  border: 1px solid rgba(196,181,253,.3);
+   border-radius: var(--radius-lg); padding: 3rem;
+   text-align: center; max-width: 380px; width: 90%;
+   transform: scale(.85); transition: transform .35s cubic-bezier(.175,.885,.32,1.275);
+@@ -1413,7 +1413,7 @@ blockquote { quotes: none; }
+ .badge__modal-seal {
+   font-size: 3.5rem; color: var(--gold);
+   margin-bottom: 1rem;
+-  filter: drop-shadow(0 4px 16px rgba(201,168,76,.6));
++  filter: drop-shadow(0 4px 16px rgba(196,181,253,.6));
+ }
+ .badge__modal h3 {
+   font-family: var(--font-serif); font-size: 1.3rem;
+@@ -1457,7 +1457,7 @@ blockquote { quotes: none; }
+     position: absolute; top: 100%; left: 0; right: 0;
+     background: var(--navy-deep);
+     padding: 1rem 1.5rem; gap: .75rem;
+-    border-bottom: 1px solid rgba(201,168,76,.15);
++    border-bottom: 1px solid rgba(196,181,253,.15);
+     z-index: 200;
+   }
+   .nav__actions.open {
+@@ -1466,7 +1466,7 @@ blockquote { quotes: none; }
+     background: var(--navy-deep);
+     padding: 0 1.5rem 1.25rem;
+     gap: .6rem;
+-    border-bottom: 1px solid rgba(201,168,76,.15);
++    border-bottom: 1px solid rgba(196,181,253,.15);
+     z-index: 200;
+   }
+   /* When both links + actions are open, stack actions below links */
+@@ -1596,7 +1596,7 @@ blockquote { quotes: none; }
+   outline: none;
+   border-color: var(--gold);
+   background: var(--white);
+-  box-shadow: 0 0 0 3px rgba(201,168,76,.15);
++  box-shadow: 0 0 0 3px rgba(196,181,253,.15);
+ }
+ 
+ .auth__submit { width: 100%; padding: .85rem; font-size: 1rem; margin-top: .5rem; }
+@@ -1622,7 +1622,7 @@ blockquote { quotes: none; }
+ .nav__user-chip {
+   display: flex; align-items: center; gap: .5rem;
+   background: rgba(255,255,255,.08);
+-  border: 1px solid rgba(201,168,76,.25);
++  border: 1px solid rgba(196,181,253,.25);
+   border-radius: 50px; padding: .3rem .75rem .3rem .4rem;
+ }
+ .nav__user-avatar {
+@@ -1633,7 +1633,7 @@ blockquote { quotes: none; }
+ }
+ .nav__role-badge {
+   font-size: .65rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+-  background: rgba(201,168,76,.2); color: var(--gold-light);
++  background: rgba(196,181,253,.2); color: var(--gold-light);
+   padding: .15rem .5rem; border-radius: 50px;
+ }
+ 
+@@ -1766,11 +1766,11 @@ blockquote { quotes: none; }
+ }
+ .teacher__course-card:hover {
+   box-shadow: var(--shadow-sm); transform: translateY(-2px);
+-  border-color: rgba(201,168,76,.4);
++  border-color: rgba(196,181,253,.4);
+ }
+ .teacher__course-icon {
+   width: 42px; height: 42px; border-radius: var(--radius-sm);
+-  background: rgba(201,168,76,.1); color: var(--gold);
++  background: rgba(196,181,253,.1); color: var(--gold);
+   display: flex; align-items: center; justify-content: center;
+   font-size: 1.3rem; margin-bottom: .85rem;
+ }
+@@ -1838,9 +1838,9 @@ blockquote { quotes: none; }
+   font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+ }
+ .sale-status--pagado    { background: rgba(34,197,94,.12); color: #16a34a; }
+-.sale-status--pendiente { background: rgba(201,168,76,.15); color: var(--gold); }
+-.sale-status--cancelado { background: rgba(200,16,46,.1);  color: var(--red); }
+-.sale-status--deuda     { background: rgba(200,16,46,.18); color: var(--red-hover); font-weight: 700; }
++.sale-status--pendiente { background: rgba(196,181,253,.15); color: var(--gold); }
++.sale-status--cancelado { background: rgba(109,40,217,.1);  color: var(--red); }
++.sale-status--deuda     { background: rgba(109,40,217,.18); color: var(--red-hover); font-weight: 700; }
+ 
+ .status-select {
+   font-size: .78rem; padding: .3rem .5rem;
+@@ -1925,7 +1925,7 @@ blockquote { quotes: none; }
+   display: flex; flex-direction: column; gap: .5rem;
+   transition: var(--transition); position: relative;
+ }
+-.lib-card:hover { box-shadow: var(--shadow-sm); transform: translateY(-2px); border-color: rgba(201,168,76,.4); }
++.lib-card:hover { box-shadow: var(--shadow-sm); transform: translateY(-2px); border-color: rgba(196,181,253,.4); }
+ .lib-card--folder { cursor: pointer; }
+ .lib-card__top { display: flex; align-items: flex-start; gap: .6rem; }
+ .lib-card__icon {
+@@ -1933,7 +1933,7 @@ blockquote { quotes: none; }
+   background: var(--ivory); display: flex; align-items: center; justify-content: center;
+   font-size: 1.15rem; flex-shrink: 0;
+ }
+-.lib-card--folder .lib-card__icon { background: rgba(201,168,76,.14); }
++.lib-card--folder .lib-card__icon { background: rgba(196,181,253,.14); }
+ .lib-card__name {
+   font-weight: 600; font-size: .92rem; color: var(--navy);
+   line-height: 1.3; word-break: break-word;
+@@ -1968,7 +1968,7 @@ blockquote { quotes: none; }
+   box-shadow: var(--shadow-lg);
+   font-family: var(--font-sans);
+ }
+-.lib-body dialog::backdrop { background: rgba(13,27,62,.55); backdrop-filter: blur(2px); }
++.lib-body dialog::backdrop { background: rgba(46,20,87,.55); backdrop-filter: blur(2px); }
+ .lib-body dialog h3 { font-family: var(--font-serif); color: var(--navy); font-size: 1.15rem; margin-bottom: .25rem; }
+ .lib-body dialog label { display: block; margin-top: .9rem; font-size: .82rem; color: var(--text-mid); font-weight: 600; }
+ .lib-body dialog input, .lib-body dialog select {
+@@ -2000,7 +2000,7 @@ blockquote { quotes: none; }
+ .form-field textarea { resize: vertical; min-height: 80px; }
+ .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+   outline: none; border-color: var(--gold); background: var(--white);
+-  box-shadow: 0 0 0 3px rgba(201,168,76,.18);
++  box-shadow: 0 0 0 3px rgba(196,181,253,.18);
+ }
+ .form-field input::placeholder, .form-field textarea::placeholder { color: var(--text-muted); }
+ 
+@@ -2012,7 +2012,7 @@ blockquote { quotes: none; }
+   background: var(--ivory); cursor: pointer; transition: var(--transition);
+ }
+ .dropzone:hover { border-color: var(--gold); background: var(--gold-pale); }
+-.dropzone--dragging { border-color: var(--gold); background: var(--gold-pale); box-shadow: 0 0 0 3px rgba(201,168,76,.18); }
++.dropzone--dragging { border-color: var(--gold); background: var(--gold-pale); box-shadow: 0 0 0 3px rgba(196,181,253,.18); }
+ .dropzone--filled { border-style: solid; border-color: var(--navy-light); background: var(--white); }
+ .dropzone__icon {
+   flex-shrink: 0; width: 44px; height: 44px; border-radius: var(--radius-sm);
+@@ -2052,7 +2052,7 @@ blockquote { quotes: none; }
+ .game-opt:hover:not(:disabled) { border-color: var(--gold); background: var(--gold-pale); }
+ .game-opt:disabled { cursor: default; }
+ .game-opt--correct { border-color: #16a34a; background: rgba(34,197,94,.12); color: #16a34a; font-weight: 600; }
+-.game-opt--wrong { border-color: var(--red); background: rgba(200,16,46,.08); color: var(--red); font-weight: 600; }
++.game-opt--wrong { border-color: var(--red); background: rgba(109,40,217,.08); color: var(--red); font-weight: 600; }
+ 
+ /* Dashboard hero (alumno) */
+ .dash__hero {
+@@ -2073,7 +2073,7 @@ blockquote { quotes: none; }
+   width: 100%; text-align: left; cursor: pointer; transition: var(--transition);
+   color: var(--white); font-family: var(--font-sans);
+ }
+-.game-card:hover { background: rgba(255,255,255,.08); border-color: rgba(201,168,76,.4); }
++.game-card:hover { background: rgba(255,255,255,.08); border-color: rgba(196,181,253,.4); }
+ .game-card__icon {
+   width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0;
+   display: flex; align-items: center; justify-content: center; font-size: 1.05rem;
+diff --git a/client/src/assets/testimonios/README.md b/client/src/assets/testimonios/README.md
+new file mode 100644
+index 0000000..b796d42
+--- /dev/null
++++ b/client/src/assets/testimonios/README.md
+@@ -0,0 +1 @@
++Fotos con autorización de la persona. Usar el mismo nombre que `foto` en `src/data/testimonios.js`.
+diff --git a/client/src/assets/theme.css b/client/src/assets/theme.css
+new file mode 100644
+index 0000000..29df4b7
+--- /dev/null
++++ b/client/src/assets/theme.css
+@@ -0,0 +1,45 @@
++/* Paleta violeta / lila / beige. Redefine los tokens existentes, así se aplica a toda la app */
++:root {
++  --navy:#2E1457; --navy-deep:#1F0C3D; --navy-mid:#3D1D70; --navy-light:#5B2C9D;
++  --red:#6D28D9; --red-hover:#5B21B6;
++  --gold:#C4B5FD; --gold-light:#DDD6FE; --gold-pale:#EDE9FE;
++  --ivory:#F7F1E6; --ivory-dark:#EDE4D3; --surface:#FFFDF9; --border:#DCD0E8;
++  --text-dark:#2E1457; --text-mid:#4B3B66; --text-muted:#685A80;
++  --accent:#6D28D9; --danger:#B42318; --success:#166534;
++  --focus:0 0 0 3px rgba(124,58,237,.35);
++  --shadow-sm:0 2px 8px rgba(46,20,87,.08); --shadow-md:0 6px 24px rgba(46,20,87,.12);
++}
++/* Lila claro no contrasta sobre fondos claros */
++.section__eyebrow,.dash__card-value,.panel__header a,.tutor__tags span,.test__badge-earned,.test__stars,
++.level__xp,.lesson__status--progress,.sale-status--pendiente { color:var(--accent); }
++:focus-visible { outline:2px solid #7C3AED; outline-offset:2px; }
++
++.dashboard { grid-template-columns:260px minmax(0,1fr); }
++.dash__main { padding:0; overflow:visible; min-width:0; }
++.dash__content { padding:2rem clamp(1rem,3vw,2.5rem); max-width:80rem; animation:fade .2s ease; }
++@keyframes fade { from { opacity:0 } }
++.topbar { position:sticky; top:64px; z-index:20; display:flex; align-items:center; gap:.75rem;
++  padding:.7rem clamp(1rem,3vw,2.5rem); background:var(--surface); border-bottom:1px solid var(--border); }
++.topbar__title { font-weight:600; color:var(--navy); margin-right:auto; }
++.topbar__badge { background:var(--gold-pale); color:var(--navy); border-radius:99px; padding:.2rem .7rem; font-size:.8rem; }
++.topbar__menu,.backdrop { display:none; }
++.sidebar__group { margin:1rem 0 .25rem; font-size:.75rem; color:var(--gold); }
++.sidebar__link { color:rgba(255,255,255,.8); }
++.dash__panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow-sm); }
++.table-wrap { overflow-x:auto; } .table-wrap table { min-width:38rem; }
++.empty { text-align:center; padding:2rem; border:1px dashed var(--border); border-radius:12px; color:var(--text-muted); }
++.skeleton { height:3rem; margin:.5rem 0; border-radius:8px; background:var(--ivory-dark); animation:pulse 1s ease infinite alternate; }
++@keyframes pulse { to { opacity:.4 } }
++
++@media (max-width:768px) {
++  .dashboard { grid-template-columns:minmax(0,1fr); }
++  .sidebar { display:flex; position:fixed; z-index:150; left:0; top:64px; width:min(280px,85vw);
++    height:calc(100dvh - 64px); visibility:hidden; transform:translateX(-100%); transition:transform .2s,visibility .2s; }
++  .sidebar.is-open { visibility:visible; transform:none; }
++  .backdrop { display:block; position:fixed; inset:64px 0 0; z-index:140; background:rgba(31,12,61,.55); border:0; }
++  .topbar__menu { display:inline-flex; }
++}
++@media (prefers-reduced-motion:reduce) { .dash__content,.skeleton { animation:none; } .sidebar { transition:none; } }
++
++.sidebar .btn { color:#fff; border-color:rgba(255,255,255,.35); }
++.topbar .btn { color:var(--navy); border-color:var(--border); }
+diff --git a/client/src/components/ActivityGame.vue b/client/src/components/ActivityGame.vue
+index aeb3beb..1f481a0 100644
+--- a/client/src/components/ActivityGame.vue
++++ b/client/src/components/ActivityGame.vue
+@@ -84,7 +84,7 @@ function optionClass(i) {
+ 
+           <div v-if="answered" style="margin-bottom: 1rem">
+             <p v-if="selected === currentQ.correct_index" style="color: #16a34a; font-weight: 600">✓ ¡Correcto!</p>
+-            <p v-else style="color: var(--red); font-weight: 600">
++            <p v-else style="color: var(--danger); font-weight: 600">
+               ✕ No era esa — la correcta es "{{ currentQ.options[currentQ.correct_index] }}"
+             </p>
+           </div>
+diff --git a/client/src/components/BrandLogo.vue b/client/src/components/BrandLogo.vue
+new file mode 100644
+index 0000000..463b6c9
+--- /dev/null
++++ b/client/src/components/BrandLogo.vue
+@@ -0,0 +1,14 @@
++<script setup>
++import { ref } from 'vue'
++
++// glob: si el archivo no existe, el build no falla y queda la corona
++const found = import.meta.glob('../assets/brand/logoqueen.jpeg', { eager: true, import: 'default' })
++const src = Object.values(found)[0]
++const failed = ref(false)
++</script>
++
++<template>
++  <img v-if="src && !failed" :src="src" alt="Logo de Queen Elizabeth Academy" width="120" height="120"
++    style="width: 7.5rem; height: 7.5rem; object-fit: contain; border-radius: 50%" @error="failed = true" />
++  <span v-else class="crest__crown" role="img" aria-label="Queen Elizabeth Academy">♛</span>
++</template>
+diff --git a/client/src/components/DashboardLayout.vue b/client/src/components/DashboardLayout.vue
+index 0a35ab5..5fe6006 100644
+--- a/client/src/components/DashboardLayout.vue
++++ b/client/src/components/DashboardLayout.vue
+@@ -1,10 +1,14 @@
+ <script setup>
+-import { useRouter } from 'vue-router'
++import { computed, ref, watch } from 'vue'
++import { useRoute, useRouter } from 'vue-router'
++import { useSiteStore } from '../stores/site'
+ import { useAuthStore } from '../stores/auth'
+ import { rolLabel } from '../services/auth'
+ 
+ const auth = useAuthStore()
+ const router = useRouter()
++const site = useSiteStore()
++site.load()
+ 
+ const suspended = auth.role === 'student' && auth.profile?.payment_status === 'cancelado'
+ 
+@@ -13,16 +17,26 @@ async function handleLogout() {
+   router.push({ name: 'home' })
+ }
+ 
+-// data-roles del link original -> a quién se le muestra
+-const links = [
+-  { to: '/dashboard', icon: '⊞', label: 'Resumen', roles: null },
+-  { to: '/materiales', icon: '📂', label: 'Materiales', roles: null },
+-  { to: '/test-de-nivel', icon: '📝', label: 'Test de Nivel', roles: null },
+-  { to: '/biblioteca', icon: '🗂️', label: 'Biblioteca de Materiales', roles: ['teacher', 'admin'] },
+-  { to: '/panel', icon: '🛠️', label: 'Panel Docente', roles: ['teacher', 'admin'] },
+-  { to: '/comercial', icon: '💼', label: 'Gestión Comercial', roles: ['admin'] },
+-  { to: '/admin/usuarios', icon: '👥', label: 'Usuarios', roles: ['admin'] },
++const route = useRoute()
++const open = ref(false)
++watch(() => route.path, () => (open.value = false))
++
++// Solo presentación: el acceso lo siguen controlando los guards y RLS
++const groups = [
++  { title: 'General', links: [{ to: '/dashboard', icon: '⊞', label: 'Resumen' }] },
++  { title: 'Administración', roles: ['admin'], links: [
++    { to: '/admin/usuarios', icon: '👥', label: 'Usuarios' },
++    { to: '/comercial', icon: '💼', label: 'Gestión Comercial' }] },
++  { title: 'Docencia', roles: ['teacher', 'admin'], links: [
++    { to: '/panel', icon: '🛠️', label: 'Panel Docente' },
++    { to: '/biblioteca', icon: '🗂️', label: 'Biblioteca de Materiales' }] },
++  { title: 'Aprendizaje', links: [
++    { to: '/clases', icon: '🎬', label: 'Clases grabadas' },
++    { to: '/materiales', icon: '📂', label: 'Materiales' },
++    { to: '/test-de-nivel', icon: '📝', label: 'Test de Nivel' }] },
+ ]
++const visible = computed(() => groups.filter((g) => !g.roles || g.roles.includes(auth.role)))
++const title = computed(() => groups.flatMap((g) => g.links).find((l) => l.to === route.path)?.label || 'Mi campus')
+ </script>
+ 
+ <template>
+@@ -34,12 +48,13 @@ const links = [
+         Tu cuenta está suspendida debido a una baja. Si creés que esto es un error o querés reactivarla,
+         contactá a la academia.
+       </p>
++      <p v-if="site.whatsappUrl"><a :href="site.whatsappUrl" target="_blank" rel="noopener">Escribinos por WhatsApp</a></p>
+       <button class="btn btn--primary" @click="handleLogout">Salir</button>
+     </div>
+   </div>
+ 
+-  <div v-else class="dashboard">
+-    <aside class="sidebar">
++  <div v-else class="dashboard" @keydown.esc="open = false">
++    <aside id="dash-menu" class="sidebar" :class="{ 'is-open': open }">
+       <div class="sidebar__user">
+         <div class="sidebar__avatar">{{ auth.initials }}</div>
+         <div class="sidebar__user-info">
+@@ -48,21 +63,26 @@ const links = [
+         </div>
+       </div>
+       <nav class="sidebar__nav" aria-label="Menú">
+-        <RouterLink
+-          v-for="link in links"
+-          :key="link.to"
+-          v-show="!link.roles || link.roles.includes(auth.role)"
+-          :to="link.to"
+-          class="sidebar__link"
+-          active-class="sidebar__link--active"
+-        >
+-          <span class="sidebar__icon" aria-hidden="true">{{ link.icon }}</span> {{ link.label }}
+-        </RouterLink>
++        <template v-for="g in visible" :key="g.title">
++          <p class="sidebar__group">{{ g.title }}</p>
++          <RouterLink v-for="link in g.links" :key="link.to" :to="link.to" class="sidebar__link"
++            active-class="sidebar__link--active" @click="open = false">
++            <span class="sidebar__icon" aria-hidden="true">{{ link.icon }}</span> {{ link.label }}
++          </RouterLink>
++        </template>
+       </nav>
++      <button type="button" class="btn btn--sm" @click="handleLogout">Salir</button>
+     </aside>
++    <button v-if="open" type="button" class="backdrop" aria-label="Cerrar menú" @click="open = false"></button>
+ 
+     <main class="dash__main">
+-      <slot />
++      <div class="topbar">
++        <button type="button" class="btn btn--sm topbar__menu" aria-controls="dash-menu" :aria-expanded="open" @click="open = !open">☰ Menú</button>
++        <span class="topbar__title">{{ title }}</span>
++        <RouterLink v-if="route.path !== '/dashboard'" to="/dashboard" class="btn btn--sm">Volver al resumen</RouterLink>
++        <span class="topbar__badge">{{ rolLabel(auth.role) }}</span>
++      </div>
++      <div class="dash__content"><slot /></div>
+     </main>
+   </div>
+ </template>
+diff --git a/client/src/components/FileDropzone.vue b/client/src/components/FileDropzone.vue
+index d1c3ca0..af847a2 100644
+--- a/client/src/components/FileDropzone.vue
++++ b/client/src/components/FileDropzone.vue
+@@ -1,91 +1,71 @@
+ <script setup>
+-import { computed, ref } from 'vue'
++import { computed, onBeforeUnmount, ref, watch } from 'vue'
+ 
+ const props = defineProps({
+   modelValue: { type: [File, null], default: null },
+-  accept: { type: String, default: '' },
++  accept: { type: String, default: '.pdf,.doc,.docx,.ppt,.pptx,image/*,audio/*,video/*' },
+   hint: { type: String, default: 'Hacé clic o arrastrá el archivo acá' },
++  maxMb: { type: Number, default: 50 },
++  busy: Boolean,
++  error: { type: String, default: '' },
++  success: { type: String, default: '' },
+ })
+ const emit = defineEmits(['update:modelValue'])
+-
++const input = ref(null)
+ const dragging = ref(false)
+-const inputRef = ref(null)
+-
+-const ICONS = {
+-  pdf: '📄',
+-  image: '🖼️',
+-  video: '🎬',
+-  audio: '🎧',
+-  doc: '📝',
+-  default: '📁',
+-}
+-
+-function iconFor(file) {
+-  if (!file) return ICONS.default
+-  const t = file.type || ''
+-  if (t.includes('pdf')) return ICONS.pdf
+-  if (t.startsWith('image/')) return ICONS.image
+-  if (t.startsWith('video/')) return ICONS.video
+-  if (t.startsWith('audio/')) return ICONS.audio
+-  if (t.includes('word') || t.includes('presentation') || t.includes('sheet')) return ICONS.doc
+-  return ICONS.default
+-}
+-
+-const icon = computed(() => (props.modelValue ? iconFor(props.modelValue) : '⬆️'))
+-
+-function fmtSize(bytes) {
+-  if (!bytes) return ''
+-  const kb = bytes / 1024
+-  if (kb < 1024) return `${kb.toFixed(0)} KB`
+-  return `${(kb / 1024).toFixed(1)} MB`
+-}
++const invalid = ref('')
++const preview = ref('')
++const size = computed(() => {
++  const b = props.modelValue?.size || 0
++  return b < 1048576 ? `${Math.ceil(b / 1024)} KB` : `${(b / 1048576).toFixed(1)} MB`
++})
+ 
+-function openPicker() {
+-  inputRef.value?.click()
+-}
++const allowed = (f) => props.accept.split(',').some((a) =>
++  a.endsWith('/*') ? f.type.startsWith(a.slice(0, -1)) : f.name.toLowerCase().endsWith(a))
+ 
+-function onInputChange(e) {
+-  const f = e.target.files[0] || null
+-  emit('update:modelValue', f)
+-}
+-
+-function onDrop(e) {
++function pick(file) {
+   dragging.value = false
+-  const f = e.dataTransfer.files[0] || null
+-  if (f) emit('update:modelValue', f)
++  if (!file || props.busy) return
++  invalid.value = !allowed(file) ? 'Ese formato no está permitido.'
++    : file.size > props.maxMb * 1048576 ? `El archivo supera los ${props.maxMb} MB.` : ''
++  emit('update:modelValue', invalid.value ? null : file)
++  if (input.value) input.value.value = ''
+ }
+ 
+-function clearFile(e) {
+-  e.stopPropagation()
+-  emit('update:modelValue', null)
+-  if (inputRef.value) inputRef.value.value = ''
+-}
++watch(() => props.modelValue, (f) => {
++  if (preview.value) URL.revokeObjectURL(preview.value)
++  preview.value = f?.type.startsWith('image/') ? URL.createObjectURL(f) : ''
++}, { immediate: true })
++onBeforeUnmount(() => preview.value && URL.revokeObjectURL(preview.value))
+ </script>
+ 
+ <template>
+-  <div
+-    class="dropzone"
+-    :class="{ 'dropzone--dragging': dragging, 'dropzone--filled': modelValue }"
+-    role="button"
+-    tabindex="0"
+-    @click="openPicker"
+-    @keydown.enter="openPicker"
+-    @dragover.prevent="dragging = true"
+-    @dragleave.prevent="dragging = false"
+-    @drop.prevent="onDrop"
+-  >
+-    <div class="dropzone__icon">{{ icon }}</div>
+-    <div class="dropzone__body">
+-      <template v-if="modelValue">
+-        <div class="dropzone__title">Archivo listo</div>
+-        <div class="dropzone__filename">{{ modelValue.name }} · {{ fmtSize(modelValue.size) }}</div>
+-      </template>
+-      <template v-else>
+-        <div class="dropzone__title">{{ hint }}</div>
+-        <div class="dropzone__hint">PDF, Word, imágenes, audio o video</div>
+-      </template>
+-    </div>
+-    <button v-if="modelValue" type="button" class="dropzone__clear" title="Quitar archivo" @click="clearFile">✕</button>
+-    <input ref="inputRef" class="dropzone__input" type="file" :accept="accept" @change="onInputChange" @click.stop />
++  <div class="dz" :class="{ 'dz--drag': dragging }" @dragover.prevent="dragging = true"
++    @dragleave="dragging = false" @drop.prevent="pick($event.dataTransfer.files[0])">
++    <button type="button" class="dz__pick" :disabled="busy" @click="input.click()">
++      <img v-if="preview" :src="preview" alt="" />
++      <span v-else class="dz__icon" aria-hidden="true">{{ modelValue ? '📄' : '⬆️' }}</span>
++      <span>
++        <strong>{{ modelValue ? modelValue.name : hint }}</strong>
++        <small>{{ modelValue ? `${size} · clic para reemplazar` : `PDF, Office, imágenes, audio o video. Máximo ${maxMb} MB` }}</small>
++      </span>
++    </button>
++    <button v-if="modelValue && !busy" type="button" class="btn btn--sm" @click="emit('update:modelValue', null)">Quitar</button>
++    <input ref="input" type="file" :accept="accept" hidden @change="pick($event.target.files[0])" />
++    <progress v-if="busy" aria-label="Subiendo archivo" />
++    <p v-if="invalid || error" role="alert" style="color:var(--danger)">{{ invalid || error }}</p>
++    <p v-else-if="success" role="status" style="color:var(--success)">{{ success }}</p>
+   </div>
+ </template>
++
++<style scoped>
++.dz { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.75rem;
++  border:2px dashed var(--border); border-radius:12px; background:var(--surface); }
++.dz--drag, .dz:focus-within { border-color:var(--accent); background:var(--gold-pale); }
++.dz__pick { flex:1 1 14rem; min-width:0; display:flex; align-items:center; gap:.9rem; padding:.5rem;
++  border:0; background:none; text-align:left; cursor:pointer; color:var(--text-dark); overflow-wrap:anywhere; }
++.dz__icon { font-size:1.8rem; }
++img { width:3.5rem; height:3.5rem; object-fit:cover; border-radius:8px; }
++strong, small { display:block; } small { color:var(--text-muted); }
++progress, p { flex-basis:100%; width:100%; margin:0; accent-color:var(--accent); }
++</style>
+diff --git a/client/src/components/SearchToolbar.vue b/client/src/components/SearchToolbar.vue
+new file mode 100644
+index 0000000..3dc9257
+--- /dev/null
++++ b/client/src/components/SearchToolbar.vue
+@@ -0,0 +1,33 @@
++<script setup>
++import { useId, ref } from 'vue'
++const model = defineModel({ type: String, default: '' })
++defineProps({ label: { type: String, required: true } })
++const id = useId()
++const input = ref(null)
++const clear = () => { model.value = ''; input.value.focus() }
++</script>
++
++<template>
++  <div class="bar" role="search">
++    <div class="box">
++      <label :for="id" class="sr">{{ label }}</label>
++      <span aria-hidden="true">🔍</span>
++      <input :id="id" ref="input" v-model="model" type="text" :placeholder="label" autocomplete="off" @keydown.esc="clear" />
++      <button v-if="model" type="button" aria-label="Limpiar búsqueda" @click="clear">✕</button>
++    </div>
++    <slot name="filters" />
++    <slot name="actions" />
++  </div>
++</template>
++
++<style scoped>
++.bar { display:flex; flex-wrap:wrap; gap:.75rem; align-items:stretch; margin:1rem 0; }
++.box { flex:1 1 20rem; display:flex; align-items:center; gap:.6rem; min-height:2.9rem; padding:0 .9rem;
++  background:var(--surface); border:1px solid var(--border); border-radius:10px; }
++.box:focus-within { border-color:var(--accent); box-shadow:var(--focus); }
++input { flex:1; min-width:0; border:0; outline:0; background:transparent; font:inherit; color:var(--text-dark); }
++button { border:0; background:none; cursor:pointer; min-width:2rem; min-height:2rem; color:var(--text-muted); }
++.bar :deep(select) { min-height:2.9rem; padding:0 .8rem; border:1px solid var(--border); border-radius:10px; background:var(--surface); }
++.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
++@media (max-width:560px) { .box, .bar :deep(select), .bar :deep(.btn) { flex:1 1 100%; } }
++</style>
+diff --git a/client/src/components/SidebarNav.vue b/client/src/components/SidebarNav.vue
+deleted file mode 100644
+index cc30ab4..0000000
+--- a/client/src/components/SidebarNav.vue
++++ /dev/null
+@@ -1,66 +0,0 @@
+-<script setup>
+-/**
+- * Sidebar del dashboard. Filtra links por rol usando data-roles del HTML original.
+- * TODO: reemplazar `props.user` por el usuario real del store de auth.
+- */
+-defineProps({
+-  user: {
+-    type: Object,
+-    default: () => ({ name: 'Valentina S.', initials: 'VS', level: 'B1', plan: 'Scholar', role: 'student' }),
+-  },
+-})
+-
+-const links = [
+-  { section: 'overview', icon: '⊞', label: 'Resumen', roles: null, to: { name: 'dashboard' } },
+-  { section: 'lessons', icon: '📖', label: 'Mis Lecciones', roles: ['student'], to: { name: 'leccion' } },
+-  { section: 'live', icon: '🎥', label: 'Clases en Vivo', roles: ['student'], to: null },
+-  { section: 'library', icon: '🎧', label: 'Biblioteca', roles: ['student'], to: null },
+-  { section: 'materiales', icon: '📂', label: 'Materiales', roles: null, to: { name: 'materiales' } },
+-  { section: 'admin', icon: '🛠️', label: 'Panel Docente', roles: ['teacher', 'admin'], to: { name: 'admin' } },
+-  { section: 'comercial', icon: '💼', label: 'Gestión Comercial', roles: ['admin'], to: { name: 'comercial' } },
+-  { section: 'tutoring', icon: '📅', label: 'Tutorías', roles: ['student'], to: null },
+-  { section: 'community', icon: '💬', label: 'Comunidad', roles: ['student'], to: null },
+-  { section: 'badges', icon: '🏅', label: 'Royal Badges', roles: ['student'], to: null },
+-]
+-
+-function visible(link, role) {
+-  return !link.roles || link.roles.includes(role)
+-}
+-</script>
+-
+-<template>
+-  <aside class="sidebar">
+-    <div class="sidebar__user">
+-      <div class="sidebar__avatar">{{ user.initials }}</div>
+-      <div class="sidebar__user-info">
+-        <strong>{{ user.name }}</strong>
+-        <span>Nivel {{ user.level }} · {{ user.plan }}</span>
+-      </div>
+-    </div>
+-    <nav class="sidebar__nav" aria-label="Menú del estudiante">
+-      <template v-for="link in links" :key="link.section">
+-        <router-link
+-          v-if="visible(link, user.role) && link.to"
+-          :to="link.to"
+-          class="sidebar__link"
+-          active-class="sidebar__link--active"
+-        >
+-          <span class="sidebar__icon" aria-hidden="true">{{ link.icon }}</span> {{ link.label }}
+-        </router-link>
+-        <a v-else-if="visible(link, user.role)" href="#" class="sidebar__link" @click.prevent>
+-          <span class="sidebar__icon" aria-hidden="true">{{ link.icon }}</span> {{ link.label }}
+-        </a>
+-      </template>
+-      <a href="https://classroom.google.com" target="_blank" rel="noopener" class="sidebar__link">
+-        <span class="sidebar__icon" aria-hidden="true">🔗</span> Ir a Moodle/Classroom
+-      </a>
+-    </nav>
+-    <div v-if="user.role === 'student'" class="sidebar__streak">
+-      <div class="streak__flame" role="img" aria-label="Fuego">🔥</div>
+-      <div>
+-        <strong>12 días seguidos</strong>
+-        <span>Sigue así — ¡te faltan 2 días para el badge!</span>
+-      </div>
+-    </div>
+-  </aside>
+-</template>
+diff --git a/client/src/components/TestimonialCarousel.vue b/client/src/components/TestimonialCarousel.vue
+new file mode 100644
+index 0000000..12d4236
+--- /dev/null
++++ b/client/src/components/TestimonialCarousel.vue
+@@ -0,0 +1,35 @@
++<script setup>
++import { computed, ref } from 'vue'
++import { testimonios } from '../data/testimonios'
++
++const photos = import.meta.glob('../assets/testimonios/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' })
++const i = ref(0)
++const t = computed(() => testimonios[i.value])
++const photo = computed(() => photos[`../assets/testimonios/${t.value.foto}`])
++const go = (step) => (i.value = (i.value + step + testimonios.length) % testimonios.length)
++</script>
++
++<template>
++  <div v-if="testimonios.length" class="carousel" role="region" aria-roledescription="carrusel" aria-label="Testimonios"
++    @keydown.left="go(-1)" @keydown.right="go(1)">
++    <figure class="test__card" aria-live="polite">
++      <blockquote class="test__quote">“{{ t.texto }}”</blockquote>
++      <figcaption class="test__author">
++        <img v-if="photo" :src="photo" :alt="`Foto de ${t.nombre}`" class="test__avatar" style="object-fit: cover" />
++        <span v-else class="test__avatar test__avatar--1" aria-hidden="true"></span>
++        <div><strong>{{ t.nombre }}</strong><span>{{ t.detalle }}</span></div>
++      </figcaption>
++    </figure>
++    <div class="carousel__nav">
++      <button type="button" class="btn btn--sm" aria-label="Testimonio anterior" @click="go(-1)">←</button>
++      <span>{{ i + 1 }} / {{ testimonios.length }}</span>
++      <button type="button" class="btn btn--sm" aria-label="Testimonio siguiente" @click="go(1)">→</button>
++    </div>
++  </div>
++</template>
++
++<style scoped>
++.carousel { max-width: 40rem; margin: 0 auto; }
++.carousel figure { margin: 0; }
++.carousel__nav { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1rem; }
++</style>
+diff --git a/client/src/components/dashboard/AdminDashboard.vue b/client/src/components/dashboard/AdminDashboard.vue
+index 7c0feb2..b82ea03 100644
+--- a/client/src/components/dashboard/AdminDashboard.vue
++++ b/client/src/components/dashboard/AdminDashboard.vue
+@@ -147,7 +147,7 @@ onMounted(load)
+   </div>
+ 
+   <p v-if="loading" style="opacity: 0.6; margin-top: 1.5rem">Cargando cursos…</p>
+-  <p v-else-if="errorMsg" style="color: var(--red); margin-top: 1.5rem">⚠ {{ errorMsg }}</p>
++  <p v-else-if="errorMsg" style="color: var(--danger); margin-top: 1.5rem">⚠ {{ errorMsg }}</p>
+ 
+   <div v-else-if="!totalCourses" class="admin-empty" style="margin-top: 1.5rem">
+     📭 Todavía no hay cursos cargados. Creá el primero desde "Panel Docente".
+diff --git a/client/src/components/dashboard/StudentDashboard.vue b/client/src/components/dashboard/StudentDashboard.vue
+index 5320ebb..8fa6717 100644
+--- a/client/src/components/dashboard/StudentDashboard.vue
++++ b/client/src/components/dashboard/StudentDashboard.vue
+@@ -3,7 +3,7 @@ import { onMounted, ref } from 'vue'
+ import { useAuthStore } from '../../stores/auth'
+ import { fetchRealStats } from '../../services/stats'
+ import { fetchMySaleStatus } from '../../services/sales'
+-import { startCheckout } from '../../services/payments'
++import { startCheckout, syncPayment } from '../../services/payments'
+ import { fetchActiveActivities } from '../../services/activities'
+ import ActivityGame from '../ActivityGame.vue'
+ 
+@@ -39,7 +39,13 @@ onMounted(async () => {
+   }
+ 
+   try {
+-    const sale = await fetchMySaleStatus()
++    let sale = await fetchMySaleStatus()
++    if (sale?.status === 'pendiente' && new URLSearchParams(location.search).get('pago') === 'exito') {
++      if (await syncPayment(sale.id)) {
++        sale = await fetchMySaleStatus()
++        await auth.refreshProfile()
++      }
++    }
+     if (sale && sale.status === 'pendiente') pendingSale.value = sale
+   } catch (err) {
+     console.error(err)
+diff --git a/client/src/components/dashboard/TeacherDashboard.vue b/client/src/components/dashboard/TeacherDashboard.vue
+index 6c4371a..7687597 100644
+--- a/client/src/components/dashboard/TeacherDashboard.vue
++++ b/client/src/components/dashboard/TeacherDashboard.vue
+@@ -60,7 +60,7 @@ onMounted(async () => {
+   </div>
+ 
+   <p v-if="loading" style="opacity: 0.6; margin-top: 1.5rem">Cargando tus cursos…</p>
+-  <p v-else-if="errorMsg" style="color: var(--red); margin-top: 1.5rem">⚠ {{ errorMsg }}</p>
++  <p v-else-if="errorMsg" style="color: var(--danger); margin-top: 1.5rem">⚠ {{ errorMsg }}</p>
+ 
+   <div v-else-if="!courses.length" class="dash__panel" style="text-align: center; margin-top: 1.5rem">
+     <div style="font-size: 2rem; margin-bottom: 0.5rem">📭</div>
+diff --git a/client/src/components/panel/PanelCreateLesson.vue b/client/src/components/panel/PanelCreateLesson.vue
+index d3373f6..0cd093f 100644
+--- a/client/src/components/panel/PanelCreateLesson.vue
++++ b/client/src/components/panel/PanelCreateLesson.vue
+@@ -64,7 +64,7 @@ onMounted(loadCourses)
+           </option>
+           <option v-for="c in courses" :key="c.id" :value="c.id">{{ c.title }} ({{ c.level || '—' }})</option>
+         </select>
+-        <span v-if="loadError" style="color: var(--red); font-size: 0.8rem">{{ loadError }}</span>
++        <span v-if="loadError" style="color: var(--danger); font-size: 0.8rem">{{ loadError }}</span>
+       </div>
+       <div class="form-field">
+         <label>Título de la lección</label>
+diff --git a/client/src/components/panel/PanelLessonVideos.vue b/client/src/components/panel/PanelLessonVideos.vue
+new file mode 100644
+index 0000000..13084c8
+--- /dev/null
++++ b/client/src/components/panel/PanelLessonVideos.vue
+@@ -0,0 +1,78 @@
++<script setup>
++import { computed, onMounted, reactive, ref } from 'vue'
++import { useAuthStore } from '../../stores/auth'
++import { useToastStore } from '../../stores/toast'
++import { fetchAllActivitiesAdmin } from '../../services/activities'
++import * as api from '../../services/classes'
++import { fetchCoursesForTeacher } from '../../services/courses'
++
++const auth = useAuthStore()
++const toast = useToastStore()
++const lessons = ref([])
++const videos = ref([])
++const activities = ref([])
++const form = reactive({ lessonId: '', url: '', description: '', published: false, activityId: '' })
++const selected = computed(() => lessons.value.find((l) => String(l.id) === String(form.lessonId)))
++
++// Se vuelve a consultar al abrir el selector para incluir lecciones recién creadas
++async function load() {
++  try {
++    let courses = await api.fetchClassList()
++    if (!auth.isAdmin) {
++      const mine = new Set((await fetchCoursesForTeacher(auth.profile.id)).map((c) => c.id))
++      courses = courses.filter((c) => mine.has(c.id))
++    }
++    lessons.value = courses.flatMap((c) => c.lessons.map((l) => ({ ...l, label: `${c.level} · ${c.title} · ${l.position}. ${l.title}` })))
++    videos.value = await api.fetchVideos()
++    if (auth.isAdmin) activities.value = await fetchAllActivitiesAdmin()
++  } catch (err) {
++    console.error(err)
++    toast.show('⚠ No se pudieron cargar las lecciones.')
++  }
++}
++
++function fill() {
++  const v = videos.value.find((x) => String(x.lesson_id) === String(form.lessonId))
++  Object.assign(form, { url: v?.video_url || '', description: v?.description || '', published: !!v?.is_published, activityId: '' })
++}
++
++async function save() {
++  if (!selected.value || !form.url.startsWith('https://')) return toast.show('⚠ Elegí una lección y un enlace https://')
++  try {
++    await api.saveLessonVideo(selected.value.id, form.url.trim(), form.description, form.published)
++    if (form.activityId) await api.linkActivity(form.activityId, selected.value.id)
++    toast.show('✓ Clase guardada')
++    await load()
++  } catch (err) {
++    console.error(err)
++    toast.show('⚠ No se pudo guardar la clase.')
++  }
++}
++
++onMounted(load)
++</script>
++
++<template>
++  <div class="dash__panel">
++    <h3>Clases grabadas</h3>
++    <form @submit.prevent="save" style="margin-top: 1rem">
++      <div class="form-field">
++        <label>Lección (se crea arriba)</label>
++        <select v-model="form.lessonId" @focus="load" @change="fill">
++          <option v-for="l in lessons" :key="l.id" :value="l.id">{{ l.label }}</option>
++        </select>
++      </div>
++      <div class="form-field"><label>Enlace del video</label><input v-model="form.url" type="url" /></div>
++      <div class="form-field"><label>Descripción</label><input v-model="form.description" type="text" /></div>
++      <div v-if="auth.isAdmin" class="form-field">
++        <label>Vincular actividad (opcional)</label>
++        <select v-model="form.activityId">
++          <option value="">—</option>
++          <option v-for="a in activities" :key="a.id" :value="a.id">{{ a.title }}</option>
++        </select>
++      </div>
++      <label><input v-model="form.published" type="checkbox" /> Publicada</label>
++      <button type="submit" class="btn btn--primary btn--sm" style="margin-left: 1rem">Guardar</button>
++    </form>
++  </div>
++</template>
+diff --git a/client/src/components/panel/PanelLevelTestResults.vue b/client/src/components/panel/PanelLevelTestResults.vue
+index 4174f01..15a796c 100644
+--- a/client/src/components/panel/PanelLevelTestResults.vue
++++ b/client/src/components/panel/PanelLevelTestResults.vue
+@@ -1,13 +1,16 @@
+ <script setup>
++import SearchToolbar from '../SearchToolbar.vue'
++import { useUiStore } from '../../stores/ui'
+ import { computed, onMounted, ref } from 'vue'
+ import { fetchAllLevelTestResults } from '../../services/levelTest'
+ import { fetchAllStudents } from '../../services/profiles'
+ 
++const ui = useUiStore()
++
+ const results = ref([])
+ const students = ref([])
+ const loading = ref(true)
+ const errorMsg = ref('')
+-const search = ref('')
+ 
+ async function load() {
+   loading.value = true
+@@ -35,7 +38,7 @@ const rows = computed(() =>
+ )
+ 
+ const filteredRows = computed(() => {
+-  const q = search.value.trim().toLowerCase()
++  const q = ui.testSearch.trim().toLowerCase()
+   if (!q) return rows.value
+   return rows.value.filter(
+     (r) =>
+@@ -51,14 +54,9 @@ const filteredRows = computed(() => {
+     <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0.25rem 0 1rem">
+       Un resultado por alumno (el test es de una sola vez).
+     </p>
+-    <input
+-      v-model="search"
+-      type="text"
+-      placeholder="Buscar alumno por nombre o email…"
+-      style="margin-bottom: 1rem"
+-    />
++    <SearchToolbar v-model="ui.testSearch" label="Buscar por nombre o email" />
+     <p v-if="loading" style="opacity: 0.6">Cargando resultados…</p>
+-    <p v-else-if="errorMsg" style="color: var(--red)">⚠ {{ errorMsg }}</p>
++    <p v-else-if="errorMsg" style="color: var(--danger)">⚠ {{ errorMsg }}</p>
+     <p v-else-if="!filteredRows.length">Todavía no hay resultados del test de nivel.</p>
+     <table v-else class="users__table">
+       <thead>
+diff --git a/client/src/components/panel/PanelMaterials.vue b/client/src/components/panel/PanelMaterials.vue
+index 441b57e..b3244da 100644
+--- a/client/src/components/panel/PanelMaterials.vue
++++ b/client/src/components/panel/PanelMaterials.vue
+@@ -130,7 +130,7 @@ onMounted(() => {
+       </div>
+       <div v-if="type !== 'link'" class="form-field">
+         <label>Archivo</label>
+-        <FileDropzone v-model="file" hint="Hacé clic o arrastrá el PDF/archivo acá" />
++        <FileDropzone v-model="file" :busy="status === 'Subiendo…'" :error="status.startsWith('⚠') ? status : ''" :success="status.startsWith('✓') ? status : ''" hint="Hacé clic o arrastrá el PDF/archivo acá" />
+       </div>
+       <div v-else class="form-field">
+         <label>URL externa</label>
+diff --git a/client/src/components/panel/PanelSales.vue b/client/src/components/panel/PanelSales.vue
+index 14be821..decabfa 100644
+--- a/client/src/components/panel/PanelSales.vue
++++ b/client/src/components/panel/PanelSales.vue
+@@ -36,7 +36,7 @@ onMounted(load)
+   <div class="dash__panel">
+     <h3>Pagos</h3>
+     <p v-if="loading">Cargando…</p>
+-    <p v-else-if="errorMsg" style="color: var(--red)">⚠ {{ errorMsg }}</p>
++    <p v-else-if="errorMsg" style="color: var(--danger)">⚠ {{ errorMsg }}</p>
+     <p v-else-if="!sales.length">Todavía no hay ventas registradas.</p>
+     <table v-else class="users__table" style="margin-top: 0.75rem">
+       <thead>
+diff --git a/client/src/data/testimonios.js b/client/src/data/testimonios.js
+new file mode 100644
+index 0000000..8ba9fd8
+--- /dev/null
++++ b/client/src/data/testimonios.js
+@@ -0,0 +1,22 @@
++// REEMPLAZAR por testimonios reales y autorizados antes de publicar.
++// foto: nombre de archivo en src/assets/testimonios/
++export const testimonios = [
++  {
++    "texto": "Después de 6 meses con Queen Elizabeth, conseguí el trabajo de mis sueños en una firma de abogados con sede en Londres. Mi entrevistador dijo que mi inglés era 'impeccably British'.",
++    "nombre": "Valentina Ríos",
++    "detalle": "Bogotá, Colombia · Nivel C1",
++    "foto": ""
++  },
++  {
++    "texto": "La diferencia con otras academias es abismal. Aquí aprendes el inglés que realmente se habla en la BBC, en el Parlamento y en las universidades más prestigiosas del mundo.",
++    "nombre": "Andrés Morales",
++    "detalle": "Ciudad de México · Nivel B2",
++    "foto": ""
++  },
++  {
++    "texto": "Mis hijos estudian con Queen Elizabeth desde nivel A1. La tutora Eleanor es extraordinaria — los niños aman cada clase y ya pueden ver películas en inglés sin subtítulos.",
++    "nombre": "Luciana Fernández",
++    "detalle": "Buenos Aires, Argentina · Nivel A2/B1",
++    "foto": ""
++  }
++]
+diff --git a/client/src/main.js b/client/src/main.js
+index f8cb6f6..aeff73a 100644
+--- a/client/src/main.js
++++ b/client/src/main.js
+@@ -4,6 +4,7 @@ import App from './App.vue'
+ import router from './router'
+ import './assets/styles.css'
+ import './assets/app.css'
++import './assets/theme.css'
+ 
+ const app = createApp(App)
+ app.use(createPinia())
+diff --git a/client/src/router/index.js b/client/src/router/index.js
+index 17fa64d..443916e 100644
+--- a/client/src/router/index.js
++++ b/client/src/router/index.js
+@@ -27,6 +27,12 @@ const routes = [
+     component: () => import('../views/LevelTestView.vue'),
+     meta: { requiresAuth: true },
+   },
++  {
++    path: '/clases',
++    name: 'clases',
++    component: () => import('../views/ClasesView.vue'),
++    meta: { requiresAuth: true },
++  },
+   {
+     path: '/materiales',
+     name: 'materiales',
+diff --git a/client/src/services/classes.js b/client/src/services/classes.js
+new file mode 100644
+index 0000000..bced3a1
+--- /dev/null
++++ b/client/src/services/classes.js
+@@ -0,0 +1,20 @@
++import { supabase } from '../lib/supabase'
++
++const run = async (query) => {
++  const { data, error } = await query
++  if (error) throw error
++  return data
++}
++
++export const fetchClassList = () =>
++  run(supabase.from('courses').select('id, title, level, lessons ( id, title, position )').order('title'))
++export const fetchVideos = () => run(supabase.from('lesson_videos').select('*'))
++export const fetchProgress = (userId) =>
++  run(supabase.from('lesson_progress').select('lesson_id').eq('student_id', userId))
++export const completeLesson = (id) => run(supabase.rpc('complete_lesson', { p: id }))
++export const saveLessonVideo = (id, url, description, published) =>
++  run(supabase.rpc('save_lesson_video', { p: id, p_url: url, p_description: description, p_published: published }))
++export const fetchLessonActivities = () =>
++  run(supabase.from('extra_activities').select('*').eq('active', true).not('lesson_id', 'is', null))
++export const linkActivity = (activityId, lessonId) =>
++  run(supabase.from('extra_activities').update({ lesson_id: lessonId }).eq('id', activityId))
+diff --git a/client/src/services/payments.js b/client/src/services/payments.js
+index efc09a4..3c82afa 100644
+--- a/client/src/services/payments.js
++++ b/client/src/services/payments.js
+@@ -16,3 +16,15 @@ export async function startCheckout({ planSlug, saleId } = {}) {
+   if (!res.ok) throw new Error(body.error || 'No se pudo iniciar el pago')
+   return body.initPoint
+ }
++
++export async function syncPayment(saleId) {
++  const {
++    data: { session },
++  } = await supabase.auth.getSession()
++  const res = await fetch('/api/payments/sync', {
++    method: 'POST',
++    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token || ''}` },
++    body: JSON.stringify({ saleId }),
++  })
++  return res.ok && (await res.json()).paid
++}
+diff --git a/client/src/stores/site.js b/client/src/stores/site.js
+new file mode 100644
+index 0000000..717e28e
+--- /dev/null
++++ b/client/src/stores/site.js
+@@ -0,0 +1,28 @@
++import { defineStore } from 'pinia'
++import { supabase } from '../lib/supabase'
++
++export const useSiteStore = defineStore('site', {
++  state: () => ({ settings: {}, plans: [], loaded: false }),
++  getters: {
++    whatsappUrl: (s) => {
++      const n = (s.settings.whatsapp || '').replace(/\D/g, '')
++      return n ? `https://wa.me/${n}` : ''
++    },
++    price: (s) => (slug) => {
++      const p = s.plans.find((x) => x.slug === slug)
++      return p ? Number(p.price).toLocaleString('es-AR') : '—'
++    },
++  },
++  actions: {
++    async load() {
++      if (this.loaded) return
++      const [s, p] = await Promise.all([
++        supabase.from('site_settings').select('key, value'),
++        supabase.from('plans').select('slug, price').eq('is_active', true),
++      ])
++      this.settings = Object.fromEntries((s.data || []).map((r) => [r.key, r.value]))
++      this.plans = p.data || []
++      this.loaded = !s.error && !p.error
++    },
++  },
++})
+diff --git a/client/src/stores/ui.js b/client/src/stores/ui.js
+new file mode 100644
+index 0000000..4875cf1
+--- /dev/null
++++ b/client/src/stores/ui.js
+@@ -0,0 +1,6 @@
++import { defineStore } from 'pinia'
++
++// Conserva búsquedas y filtros al cambiar de sección (solo en memoria)
++export const useUiStore = defineStore('ui', {
++  state: () => ({ userSearch: '', userRole: '', testSearch: '', studentSearch: '', saleSearch: '' }),
++})
+diff --git a/client/src/views/AdminUsersView.vue b/client/src/views/AdminUsersView.vue
+index 2778146..fab8afc 100644
+--- a/client/src/views/AdminUsersView.vue
++++ b/client/src/views/AdminUsersView.vue
+@@ -1,5 +1,7 @@
+ <script setup>
+-import { onMounted, ref } from 'vue'
++import SearchToolbar from '../components/SearchToolbar.vue'
++import { useUiStore } from '../stores/ui'
++import { computed, onMounted, ref } from 'vue'
+ import DashboardLayout from '../components/DashboardLayout.vue'
+ import { useToastStore } from '../stores/toast'
+ import { fetchAllProfiles, updateUserRole, deleteUserProfile, updatePaymentStatus } from '../services/profiles'
+@@ -11,6 +13,13 @@ const loading = ref(false)
+ const ROLES = ['student', 'teacher', 'admin']
+ const ROLE_LABELS = { student: 'Alumno', teacher: 'Docente', admin: 'Admin' }
+ 
++const ui = useUiStore()
++const normalize = (v) => String(v || '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
++const filtered = computed(() => {
++  const q = normalize(ui.userSearch).trim()
++  return profiles.value.filter((p) => (!ui.userRole || p.role === ui.userRole) && normalize(`${p.display_name} ${p.email}`).includes(q))
++})
++
+ function isActive(profile) {
+   return profile.payment_status !== 'cancelado'
+ }
+@@ -78,8 +87,18 @@ onMounted(loadProfiles)
+     </div>
+ 
+     <div class="dash__panel" style="margin-top: 1.5rem">
+-      <p v-if="loading" style="opacity: 0.6">Cargando…</p>
+-      <table v-else style="width: 100%; border-collapse: collapse">
++      <SearchToolbar v-model="ui.userSearch" label="Buscar por nombre o email">
++        <template #filters>
++          <select v-model="ui.userRole" aria-label="Filtrar por rol">
++            <option value="">Todos los roles</option>
++            <option v-for="r in ROLES" :key="r" :value="r">{{ ROLE_LABELS[r] }}</option>
++          </select>
++        </template>
++      </SearchToolbar>
++      <p role="status" v-if="!loading && !filtered.length" class="empty">No hay usuarios con esos filtros.</p>
++      <div v-if="loading" aria-label="Cargando usuarios"><div v-for="n in 4" :key="n" class="skeleton" /></div>
++      <div v-else-if="filtered.length" class="table-wrap">
++      <table style="width: 100%; border-collapse: collapse">
+         <thead>
+           <tr style="text-align: left; border-bottom: 1px solid rgba(0,0,0,.08)">
+             <th style="padding: 0.6rem 0; font-size: 0.75rem; letter-spacing: 0.04em; opacity: 0.6; text-transform: uppercase">
+@@ -98,7 +117,7 @@ onMounted(loadProfiles)
+           </tr>
+         </thead>
+         <tbody>
+-          <tr v-for="p in profiles" :key="p.id" style="border-bottom: 1px solid rgba(0,0,0,.05)">
++          <tr v-for="p in filtered" :key="p.id" style="border-bottom: 1px solid rgba(0,0,0,.05)">
+             <td style="padding: 0.75rem 0">
+               <strong style="display: block; color: var(--navy)">{{ p.display_name }}</strong>
+               <span style="font-size: 0.85rem; opacity: 0.6">{{ p.email }}</span>
+@@ -155,6 +174,7 @@ onMounted(loadProfiles)
+           </tr>
+         </tbody>
+       </table>
++      </div>
+     </div>
+   </DashboardLayout>
+ </template>
+diff --git a/client/src/views/ClasesView.vue b/client/src/views/ClasesView.vue
+new file mode 100644
+index 0000000..8b6963c
+--- /dev/null
++++ b/client/src/views/ClasesView.vue
+@@ -0,0 +1,72 @@
++<script setup>
++import { onMounted, ref } from 'vue'
++import DashboardLayout from '../components/DashboardLayout.vue'
++import ActivityGame from '../components/ActivityGame.vue'
++import { useAuthStore } from '../stores/auth'
++import { useToastStore } from '../stores/toast'
++import * as api from '../services/classes'
++
++const auth = useAuthStore()
++const toast = useToastStore()
++const courses = ref([])
++const videos = ref({})
++const done = ref(new Set())
++const activities = ref([])
++const playing = ref(null)
++const loading = ref(true)
++
++// RLS solo devuelve los videos que este usuario puede ver
++async function load() {
++  try {
++    const [list, vids, progress, acts] = await Promise.all([
++      api.fetchClassList(), api.fetchVideos(), api.fetchProgress(auth.profile.id), api.fetchLessonActivities(),
++    ])
++    videos.value = Object.fromEntries(vids.map((v) => [v.lesson_id, v]))
++    done.value = new Set(progress.map((p) => p.lesson_id))
++    activities.value = acts
++    courses.value = list.map((c) => ({ ...c, lessons: [...c.lessons].sort((a, b) => a.position - b.position) }))
++  } catch (err) {
++    console.error(err)
++    toast.show('⚠ No se pudieron cargar las clases.')
++  } finally {
++    loading.value = false
++  }
++}
++
++async function complete(id) {
++  try {
++    await api.completeLesson(id)
++    toast.show('🏅 Logro: clase completada')
++    await load()
++  } catch {
++    toast.show('⚠ No se pudo registrar el avance.')
++  }
++}
++
++onMounted(load)
++</script>
++
++<template>
++  <DashboardLayout>
++    <div class="dash__header">
++      <h1 class="dash__title">Clases grabadas</h1>
++      <p class="dash__subtitle">Tu nivel: {{ auth.profile.level || 'rendí el Test de Nivel para asignarlo (por ahora A1)' }}</p>
++    </div>
++    <p v-if="loading">Cargando…</p>
++    <div v-for="c in courses" :key="c.id" class="dash__panel" style="margin-top: 1.25rem">
++      <h3>{{ c.title }} · {{ c.level }}</h3>
++      <div v-for="l in c.lessons" :key="l.id" class="lesson__item" style="cursor: default; flex-wrap: wrap">
++        <div class="lesson__info" style="flex: 1">
++          <strong>{{ done.has(l.id) ? '✅' : videos[l.id] ? '▶' : '🔒' }} {{ l.title }}</strong>
++          <span>{{ videos[l.id]?.description || (videos[l.id] ? '' : 'Bloqueada o todavía no publicada') }}</span>
++        </div>
++        <template v-if="videos[l.id]">
++          <a class="btn btn--ghost btn--sm" :href="videos[l.id].video_url" target="_blank" rel="noopener">Ver clase</a>
++          <button v-for="a in activities.filter((x) => x.lesson_id === l.id)" :key="a.id" class="btn btn--ghost btn--sm" @click="playing = a">🎮 {{ a.title }}</button>
++          <button v-if="!done.has(l.id)" class="btn btn--primary btn--sm" @click="complete(l.id)">Marcar completada</button>
++        </template>
++      </div>
++    </div>
++    <ActivityGame v-if="playing" :activity="playing" @close="playing = null" />
++  </DashboardLayout>
++</template>
+diff --git a/client/src/views/ComercialView.vue b/client/src/views/ComercialView.vue
+index ead56d9..7498d73 100644
+--- a/client/src/views/ComercialView.vue
++++ b/client/src/views/ComercialView.vue
+@@ -1,4 +1,6 @@
+ <script setup>
++import SearchToolbar from '../components/SearchToolbar.vue'
++import { useUiStore } from '../stores/ui'
+ import { computed, onMounted, ref } from 'vue'
+ import DashboardLayout from '../components/DashboardLayout.vue'
+ import BarChart from '../components/BarChart.vue'
+@@ -8,13 +10,14 @@ import { fetchAllStudentsPayment, updatePaymentStatus } from '../services/profil
+ import ReceiptModal from '../components/panel/ReceiptModal.vue'
+ import EnrollmentStats from '../components/panel/EnrollmentStats.vue'
+ 
++const ui = useUiStore()
++
+ const receiptSale = ref(null)
+ 
+ const toast = useToastStore()
+ const sales = ref([])
+ const loading = ref(true)
+ const errorMsg = ref('')
+-const search = ref('')
+ const statusFilter = ref('')
+ 
+ const editingSaleId = ref(null)
+@@ -23,7 +26,6 @@ const editAmount = ref(0)
+ 
+ const students = ref([])
+ const loadingStudents = ref(true)
+-const studentSearch = ref('')
+ 
+ async function load() {
+   loading.value = true
+@@ -54,7 +56,7 @@ async function loadStudents() {
+ onMounted(loadStudents)
+ 
+ const filteredStudents = computed(() => {
+-  const q = studentSearch.value.trim().toLowerCase()
++  const q = ui.studentSearch.trim().toLowerCase()
+   if (!q) return students.value
+   return students.value.filter(
+     (s) => (s.display_name || '').toLowerCase().includes(q) || (s.email || '').toLowerCase().includes(q),
+@@ -114,7 +116,7 @@ const chartByMonth = computed(() => {
+ const filteredRows = computed(() => {
+   let rows = sales.value
+   if (statusFilter.value) rows = rows.filter((s) => s.status === statusFilter.value)
+-  const q = search.value.trim().toLowerCase()
++  const q = ui.saleSearch.trim().toLowerCase()
+   if (q) {
+     rows = rows.filter(
+       (s) => (s.student_name || '').toLowerCase().includes(q) || (s.student_email || '').toLowerCase().includes(q),
+@@ -170,7 +172,7 @@ async function saveEdit(saleId) {
+     </div>
+ 
+     <p v-if="loading" style="opacity: 0.6; margin-top: 1.5rem">Cargando ventas…</p>
+-    <p v-else-if="errorMsg" style="color: var(--red); margin-top: 1.5rem">⚠ {{ errorMsg }}</p>
++    <p v-else-if="errorMsg" style="color: var(--danger); margin-top: 1.5rem">⚠ {{ errorMsg }}</p>
+ 
+     <template v-else>
+       <div class="dash__cards" style="margin-top: 1.25rem">
+@@ -224,10 +226,10 @@ async function saveEdit(saleId) {
+         <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0.25rem 0 1rem">
+           Esto lista a todos los alumnos registrados, tengan o no una venta asociada. Marcá el estado a mano.
+         </p>
+-        <input v-model="studentSearch" type="text" placeholder="Buscar alumno por nombre o email…" style="margin-bottom: 1rem" />
++        <SearchToolbar v-model="ui.studentSearch" label="Buscar por nombre o email" />
+         <p v-if="loadingStudents" style="opacity: 0.6">Cargando alumnos…</p>
+         <p v-else-if="!filteredStudents.length">No hay alumnos que coincidan.</p>
+-        <table v-else class="users__table">
++        <div v-else class="table-wrap"><table class="users__table">
+           <thead>
+             <tr>
+               <th>Alumno</th>
+@@ -258,21 +260,22 @@ async function saveEdit(saleId) {
+               </td>
+             </tr>
+           </tbody>
+-        </table>
++        </table></div>
+       </div>
+ 
+       <div class="dash__panel" style="margin-top: 1.5rem">
+         <h3>Historial de ventas</h3>
+-        <div style="display: flex; gap: 0.75rem; margin: 1rem 0; flex-wrap: wrap">
+-          <input v-model="search" type="text" placeholder="Buscar por nombre o email…" />
++        <SearchToolbar v-model="ui.saleSearch" label="Buscar por nombre o email">
++          <template #filters>
+           <select v-model="statusFilter">
+             <option value="">Todos los estados</option>
+             <option value="pendiente">Pendiente</option>
+             <option value="pagado">Pagado</option>
+             <option value="cancelado">Cancelado</option>
+           </select>
+-        </div>
+-        <table class="users__table">
++          </template>
++        </SearchToolbar>
++        <div class="table-wrap"><table class="users__table">
+           <thead>
+             <tr>
+               <th>Alumno</th>
+@@ -339,7 +342,7 @@ async function saveEdit(saleId) {
+               </td>
+             </tr>
+           </tbody>
+-        </table>
++        </table></div>
+       </div>
+     </template>
+ 
+diff --git a/client/src/views/HomeView.vue b/client/src/views/HomeView.vue
+index 2ca963d..38c5cb1 100644
+--- a/client/src/views/HomeView.vue
++++ b/client/src/views/HomeView.vue
+@@ -1,8 +1,13 @@
+ <script setup>
+-import { ref } from 'vue'
++import BrandLogo from '../components/BrandLogo.vue'
++import TestimonialCarousel from '../components/TestimonialCarousel.vue'
++import { onMounted, ref } from 'vue'
++import { useSiteStore } from '../stores/site'
+ import { useAuthStore } from '../stores/auth'
+ const auth = useAuthStore()
+ const showSampleLesson = ref(false)
++const site = useSiteStore()
++onMounted(() => site.load())
+ </script>
+ 
+ <template>
+@@ -17,11 +22,11 @@ const showSampleLesson = ref(false)
+           <span>Academia Premium · Fundada en Londres</span>
+         </div>
+         <h1 class="hero__title">
+-          Domina el inglés<br /><em>como un londinense</em>
++          Llevá el inglés<br /><em>al siguiente nivel</em>
+         </h1>
+         <p class="hero__subtitle">
+           La única academia hispanohablante especializada en inglés británico auténtico — Received
+-          Pronunciation, cultura de la BBC y tutores nativos del Reino Unido.
++          Pronunciation, cultura de la BBC. Tutores nativos y mucho más.
+         </p>
+         <div class="hero__actions">
+           <RouterLink :to="auth.isLoggedIn ? { name: 'dashboard' } : { name: 'register' }" class="btn btn--primary btn--large">
+@@ -52,7 +57,7 @@ const showSampleLesson = ref(false)
+         <div class="hero__crest">
+           <div class="crest__outer">
+             <div class="crest__inner">
+-              <span class="crest__crown" aria-hidden="true">♛</span>
++              <BrandLogo />
+               <span class="crest__text">AUCTORITATE</span>
+               <span class="crest__text crest__text--bottom">BRITANNIAE</span>
+             </div>
+@@ -88,9 +93,9 @@ const showSampleLesson = ref(false)
+               <li>Entonación y ritmo del discurso formal</li>
+             </ul>
+           </article>
+-          <article class="metod__card">
+-            <div class="metod__icon" role="img" aria-label="Libros">📚</div>
+-            <h3>Literatura y Medios</h3>
++          <article class="metod__card" id="holmes-wonder" aria-labelledby="holmes-wonder-title">
++            <div class="metod__icon" aria-hidden="true">📚</div>
++            <h3 id="holmes-wonder-title">Literatura y medios Holmes Wonder</h3>
+             <p>
+               Lecturas de Dickens, Austen y Orwell. Podcast originales de la BBC. Transcripciones del
+               Parlamento. El idioma vivo en sus mejores manifestaciones.
+@@ -228,7 +233,7 @@ const showSampleLesson = ref(false)
+       <div class="container">
+         <div class="section__header">
+           <span class="section__eyebrow">Nuestro Equipo</span>
+-          <h2 class="section__title">Tutores Nativos del Reino Unido</h2>
++          <h2 class="section__title">Tutores nativos y mucho más</h2>
+           <p class="section__desc">
+             Cada tutor es nativo del RU, con formación pedagógica certificada y pasión por transmitir la
+             riqueza del inglés británico.
+@@ -314,7 +319,7 @@ const showSampleLesson = ref(false)
+           <span class="section__eyebrow">Sistema de Logros</span>
+           <h2 class="section__title">Royal Badges</h2>
+           <p class="section__desc">
+-            Gana insignias reales al completar niveles, racha de práctica y hitos especiales de
++            Próximamente: insignias al completar niveles, racha de práctica y hitos especiales de
+             pronunciación y cultura.
+           </p>
+         </div>
+@@ -369,58 +374,10 @@ const showSampleLesson = ref(false)
+     <section class="section testimonios" id="testimonios">
+       <div class="container">
+         <div class="section__header">
+-          <span class="section__eyebrow">Historias Reales</span>
++          <span class="section__eyebrow">Testimonios</span>
+           <h2 class="section__title">Nuestros Estudiantes Hablan</h2>
+         </div>
+-        <div class="test__grid">
+-          <div class="test__card">
+-            <div class="test__stars" aria-label="Calificación de 5 estrellas">★★★★★</div>
+-            <blockquote class="test__quote">
+-              "Después de 6 meses con Queen Elizabeth, conseguí el trabajo de mis sueños en una firma de
+-              abogados con sede en Londres. Mi entrevistador dijo que mi inglés era 'impeccably
+-              British'."
+-            </blockquote>
+-            <div class="test__author">
+-              <div class="test__avatar test__avatar--1"></div>
+-              <div>
+-                <strong>Valentina Ríos</strong>
+-                <span>Bogotá, Colombia · Nivel C1</span>
+-              </div>
+-            </div>
+-            <div class="test__badge-earned"><span role="img" aria-label="Trofeo">🏆</span> Royal Scholar Badge</div>
+-          </div>
+-          <div class="test__card test__card--featured">
+-            <div class="test__stars" aria-label="Calificación de 5 estrellas">★★★★★</div>
+-            <blockquote class="test__quote">
+-              "La diferencia con otras academias es abismal. Aquí aprendes el inglés que realmente se
+-              habla en la BBC, en el Parlamento y en las universidades más prestigiosas del mundo."
+-            </blockquote>
+-            <div class="test__author">
+-              <div class="test__avatar test__avatar--2"></div>
+-              <div>
+-                <strong>Andrés Morales</strong>
+-                <span>Ciudad de México · Nivel B2</span>
+-              </div>
+-            </div>
+-            <div class="test__badge-earned"><span role="img" aria-label="Micrófono">🎙️</span> The Orator Badge</div>
+-          </div>
+-          <div class="test__card">
+-            <div class="test__stars" aria-label="Calificación de 5 estrellas">★★★★★</div>
+-            <blockquote class="test__quote">
+-              "Mis hijos estudian con Queen Elizabeth desde nivel A1. La tutora Eleanor es
+-              extraordinaria — los niños aman cada clase y ya pueden ver películas en inglés sin
+-              subtítulos."
+-            </blockquote>
+-            <div class="test__author">
+-              <div class="test__avatar test__avatar--3"></div>
+-              <div>
+-                <strong>Luciana Fernández</strong>
+-                <span>Buenos Aires, Argentina · Nivel A2/B1</span>
+-              </div>
+-            </div>
+-            <div class="test__badge-earned"><span role="img" aria-label="Brote verde">🌱</span> The Newcomer Badge</div>
+-          </div>
+-        </div>
++        <TestimonialCarousel />
+       </div>
+     </section>
+ 
+@@ -436,41 +393,20 @@ const showSampleLesson = ref(false)
+           </p>
+           <div class="cta__plans">
+             <div class="plan__card">
+-              <h3 class="plan__name">Explorer</h3>
+-              <div class="plan__price"><span>$</span>29<span>/mes</span></div>
++              <h3 class="plan__name">Plan 2 horas</h3>
++              <div class="plan__price"><span>$</span>{{ site.price('explorer') }}</div>
+               <ul class="plan__features">
+-                <li>✓ Acceso a niveles A1–B1</li>
+-                <li>✓ Biblioteca de audio RP</li>
+-                <li>✓ 2 sesiones de tutoría/mes</li>
+-                <li>✓ Royal Badges básicos</li>
++                <li>✓ 2 horas de clase</li>
+               </ul>
+-              <RouterLink :to="{ name: 'register', query: { plan: 'explorer' } }" class="btn btn--plan">Empezar Gratis</RouterLink>
++              <RouterLink :to="{ name: 'register', query: { plan: 'explorer' } }" class="btn  btn--plan">Elegir 2 horas</RouterLink>
+             </div>
+             <div class="plan__card plan__card--featured">
+-              <div class="plan__badge-featured">⭐ Más Popular</div>
+-              <h3 class="plan__name">Scholar</h3>
+-              <div class="plan__price"><span>$</span>59<span>/mes</span></div>
+-              <ul class="plan__features">
+-                <li>✓ Acceso completo A1–C2</li>
+-                <li>✓ Biblioteca BBC + Literatura</li>
+-                <li>✓ 8 sesiones de tutoría/mes</li>
+-                <li>✓ Todos los Royal Badges</li>
+-                <li>✓ Reconocimiento de voz RP</li>
+-                <li>✓ Foro de comunidad</li>
+-              </ul>
+-              <RouterLink :to="{ name: 'register', query: { plan: 'scholar' } }" class="btn btn--primary btn--plan">Unirme al Scholar</RouterLink>
+-            </div>
+-            <div class="plan__card">
+-              <h3 class="plan__name">Royal</h3>
+-              <div class="plan__price"><span>$</span>99<span>/mes</span></div>
++              <h3 class="plan__name">Plan 4 horas</h3>
++              <div class="plan__price"><span>$</span>{{ site.price('scholar') }}</div>
+               <ul class="plan__features">
+-                <li>✓ Todo lo de Scholar</li>
+-                <li>✓ Tutor dedicado personal</li>
+-                <li>✓ Sesiones ilimitadas 1-a-1</li>
+-                <li>✓ Certificado con sello real</li>
+-                <li>✓ Prioridad en grupos small</li>
++                <li>✓ 4 horas de clase</li>
+               </ul>
+-              <RouterLink :to="{ name: 'register', query: { plan: 'royal' } }" class="btn btn--plan btn--gold">Acceso Royal</RouterLink>
++              <RouterLink :to="{ name: 'register', query: { plan: 'scholar' } }" class="btn btn--primary btn--plan">Elegir 4 horas</RouterLink>
+             </div>
+           </div>
+           <p class="cta__guarantee">🔒 Garantía de 30 días. Sin compromisos anuales. Cancela cuando quieras.</p>
+@@ -513,7 +449,9 @@ const showSampleLesson = ref(false)
+             <a href="#">Centro de Ayuda</a>
+             <RouterLink to="/terminos">Términos de Uso</RouterLink>
+             <RouterLink to="/privacidad">Privacidad</RouterLink>
+-            <a href="#">Contacto</a>
++            <a v-if="site.whatsappUrl" :href="site.whatsappUrl" target="_blank" rel="noopener">WhatsApp</a>
++            <a v-if="site.settings.phone" :href="`tel:${site.settings.phone}`">{{ site.settings.phone }}</a>
++            <a v-if="site.settings.email" :href="`mailto:${site.settings.email}`">{{ site.settings.email }}</a>
+           </div>
+         </div>
+         <div class="footer__bottom">
+diff --git a/client/src/views/LibraryView.vue b/client/src/views/LibraryView.vue
+index 23dfc3e..591a0a5 100644
+--- a/client/src/views/LibraryView.vue
++++ b/client/src/views/LibraryView.vue
+@@ -270,7 +270,7 @@ onMounted(render)
+       </label>
+       <div style="margin-top: 0.9rem">
+         <span style="display: block; font-size: 0.82rem; color: var(--text-mid); font-weight: 600; margin-bottom: 0.4rem">Archivo</span>
+-        <FileDropzone v-model="uploadFile" hint="Hacé clic o arrastrá el archivo acá" />
++        <FileDropzone v-model="uploadFile" :busy="uploadBusy" hint="Hacé clic o arrastrá el archivo acá" />
+       </div>
+       <label
+         >Asociar a lección (opcional, ID)
+diff --git a/client/src/views/MaterialsView.vue b/client/src/views/MaterialsView.vue
+index 655285f..24fee58 100644
+--- a/client/src/views/MaterialsView.vue
++++ b/client/src/views/MaterialsView.vue
+@@ -45,7 +45,7 @@ async function open(m, action) {
+ 
+     <div class="dash__panel" style="margin-top: 1.25rem">
+       <p v-if="loading">Cargando materiales…</p>
+-      <p v-else-if="errorMsg" style="color: var(--red)">{{ errorMsg }}</p>
++      <p v-else-if="errorMsg" style="color: var(--danger)">{{ errorMsg }}</p>
+       <p v-else-if="!materials.length">
+         Todavía no hay materiales subidos. El docente puede subir desde el Panel Docente.
+       </p>
+diff --git a/client/src/views/PanelView.vue b/client/src/views/PanelView.vue
+index ea2a5f8..6288584 100644
+--- a/client/src/views/PanelView.vue
++++ b/client/src/views/PanelView.vue
+@@ -9,6 +9,7 @@ import PanelEnroll from '../components/panel/PanelEnroll.vue'
+ import PanelLevelTestResults from '../components/panel/PanelLevelTestResults.vue'
+ import PanelActivities from '../components/panel/PanelActivities.vue'
+ import PanelLevelTestQuestions from '../components/panel/PanelLevelTestQuestions.vue'
++import PanelLessonVideos from '../components/panel/PanelLessonVideos.vue'
+ import { useAuthStore } from '../stores/auth'
+ 
+ const auth = useAuthStore()
+@@ -40,6 +41,10 @@ function onCourseCreated() {
+       <PanelMaterials />
+     </div>
+ 
++    <div style="margin-top: 1.5rem">
++      <PanelLessonVideos />
++    </div>
++
+     <div style="margin-top: 1.5rem">
+       <PanelEnroll />
+     </div>
+diff --git a/client/src/views/RegisterView.vue b/client/src/views/RegisterView.vue
+index 8dfc9e1..7bf0db3 100644
+--- a/client/src/views/RegisterView.vue
++++ b/client/src/views/RegisterView.vue
+@@ -35,6 +35,7 @@ onMounted(async () => {
+       .maybeSingle()
+     if (error) throw error
+     plan.value = data
++    if (!data) planSlug.value = '' // plan inexistente o dado de baja
+   } catch (err) {
+     console.error(err)
+   } finally {
+@@ -140,7 +141,7 @@ async function handleRegister() {
+       </div>
+       <div class="form-field">
+         <label for="regSecretCode">Código Secreto (docentes, opcional)</label>
+-        <input id="regSecretCode" v-model="secretCode" type="text" placeholder="PROFE-2026" />
++        <input id="regSecretCode" v-model="secretCode" type="text" placeholder="Solo si sos docente" />
+       </div>
+       <p class="form-error">{{ errorMsg }}</p>
+       <p class="form-info">{{ infoMsg }}</p>
+diff --git a/docs/GUIA_CAMBIOS.md b/docs/GUIA_CAMBIOS.md
+new file mode 100644
+index 0000000..0fe44c5
+--- /dev/null
++++ b/docs/GUIA_CAMBIOS.md
+@@ -0,0 +1,90 @@
++# Guía de cambios: curso de verano
++
++## 0. Antes de aplicar (bloqueante)
++- [ ] Backup de Supabase.
++- [ ] Buscar cuentas infiltradas: `select email, role, created_at from profiles where role <> 'student';`
++- [ ] Cambiar el código docente dentro de `claim_teacher_role` (el anterior estaba visible en el formulario). Confirmar que la función es `security definer`; si no, el guard nuevo la bloquea.
++- [ ] Revisar duplicados (la migración falla si hay): `select student_id, count(*) from level_test_results group by 1 having count(*) > 1;`
++- [ ] Revisar otras policies y triggers: `select * from pg_policies where schemaname in ('public','storage');`
++
++## 1. Pagos y DNS
++- [ ] SQL Editor: correr `supabase/2026-12_hardening_clases.sql`. Recién después desplegar el código.
++- [ ] Render > Environment: `APP_BASE_URL`, `MP_ACCESS_TOKEN`, `MP_WEBHOOK_SECRET`, `VITE_*`.
++- [ ] Mercado Pago > Webhooks: evento Pagos, URL `https://TU-DOMINIO/api/payments/webhook`, copiar la clave secreta. Probar un pago real chico: si el webhook devuelve 401, quitar `MP_WEBHOOK_SECRET` (el estado igual se verifica contra la API de MP) y revisar la firma.
++- [ ] `plans.price` es lo que se cobra en ARS y ahora también lo que muestra la landing (antes: 29/59/99 fijos). Verificar valores y slugs explorer/scholar/royal.
++- [ ] Render: Add Custom Domain (apex y www).
++- [ ] Cloudflare: CNAME `@` y `www` a `queen-elizabeth-academy-zkrr.onrender.com`, "DNS only" hasta que Render emita el certificado; después proxy activado y SSL **Full (strict)**.
++- [ ] Cache Rules: `/api/*` bypass; `/assets/*` cacheable 1 año; HTML sin "Cache Everything". Sin challenge/Bot Fight sobre el webhook.
++- [ ] Supabase Auth: Site URL y Redirect URLs al dominio nuevo.
++
++## Deploy automático
++- [ ] Render > Settings: repo correcto, rama `main`, Auto-Deploy "On Commit". `render.yaml` solo rige si el servicio está gestionado como Blueprint.
++- [ ] Si sigue sin desplegar: reconectar la app de GitHub de Render, o usar el Deploy Hook desde una Action (URL como secret).
++- [ ] Verificar versión en `/api/health` (campo `commit`).
++- [ ] Se elimina el workflow de GitHub Pages: publicaba el repo entero. Desactivar Pages en GitHub.
++- El plan free se duerme sin tráfico y demora webhooks; para cobrar en serio conviene un plan pago.
++
++## 2. Auth / DB
++- Rol: nunca se toma del cliente. 401 = sin token o inválido; 403 = sin permiso, sin plan o suspendido.
++- Contacto: cargar `site_settings` (whatsapp en formato internacional, phone, email). Sin dato, el enlace no aparece.
++
++## 3. Clases
++Docente: crear curso (admin) y lección, luego "Clases grabadas": enlace, publicar, actividad opcional (admin).
++Alumno (`/clases`): requiere plan pagado, nivel del curso <= nivel asignado y las clases anteriores completadas.
++Videos en YouTube "no listado" o Vimeo: quien tenga el enlace puede compartirlo.
++
++## Riesgos a vigilar
++- `/materiales` no aplica nivel ni pago, y el bucket usa URLs públicas: no subir ahí las grabaciones.
++- RLS de `sales`, `courses`, `lessons`, `cancellations` y `enrollments` no está en el repo: auditarla.
++- Un docente puede registrar ventas como pagadas (comportamiento actual, decidir si queda).
++- Anti-cheat: corre en el navegador y el límite de 20 min no se valida en el servidor.
++- Doble cobro: se loguea "DOBLE COBRO"; el reembolso es manual.
++- El proxy de Vite no cambia: el front usa `/api` relativo, sin CORS en producción.
++
++## 4. Smoke test antes de abrir
++1. Registro normal y con `role: admin` forzado en signUp: ambos quedan `student`.
++2. Alumno: `update profiles set role/payment_status` desde consola falla.
++3. Pago aprobado: venta `pagado`, banner desaparece. Rechazado: sigue pendiente y reintenta.
++4. Reenviar el mismo webhook: sin cambios. Pagar venta ya pagada: 409.
++5. Test sin pago: 403. Segundo envío: 409. Responder solo una pregunta por nivel no da C2.
++6. Clase 2 bloqueada hasta completar la 1; nivel superior bloqueado.
++7. Baja: pantalla suspendida y API 403.
++8. Admin: `/admin/usuarios` y `/comercial` se ven bien; docente solo edita sus cursos.
++
++## Pendiente
++- Retoques de UI: falta el detalle del audio. La paleta actual es navy/dorado/marfil, no violeta/beige; no se cambió.
++
++---
++## Segunda tanda: landing, planes, buscador, logros
++
++### Checklist
++- [ ] Landing: `HomeView.vue` (hero, tutores, Holmes Wonder, 2 planes), `TestimonialCarousel.vue`.
++- [ ] Assets: copiar `client/src/assets/brand/logoqueen.jpeg`; fotos en `client/src/assets/testimonios/` y su nombre en `src/data/testimonios.js`.
++- [ ] Planes: correr `supabase/2026-12_dos_planes.sql` después del SQL de seguridad y justo antes de desplegar. Cancela ventas pendientes con precio viejo.
++- [ ] Admin: buscador local en `AdminUsersView.vue` (sin consultas nuevas).
++- [ ] Logros: se quitó la racha fija "12 días". Las insignias de la landing quedan como "Próximamente": no hay tablas ni RPC de logros en el repo (solo `lesson_progress`, que agrega este patch).
++
++### Riesgos
++- Los links de pago viejos ya generados en Mercado Pago siguen siendo pagables.
++- `?plan=royal` queda sin plan; revisar enlaces compartidos.
++- Definir si las 2/4 horas son por semana o por mes y aclararlo en la landing.
++- Testimonios, cifras (4,200+, 98%, 32 tutores), "Primera semana sin costo", "Garantía de 30 días" y "BBC Partner": publicar solo lo que sea cierto.
++- Render/Cloudflare: comprobar `/api/health` y purgar caché si se ve la versión vieja.
++
++### Smoke test
++1. Hero nuevo, 2 planes ($80.000 / $90.000), carrusel con flechas y teclado, a 360 px sin scroll lateral.
++2. Sin `logoqueen.jpeg` se ve la corona; con el archivo, el logo.
++3. `/register?plan=explorer` y `scholar` llegan a Checkout con el monto correcto; `royal` no.
++4. Admin: buscar con y sin tildes, cambiar rol con filtro activo. Alumno no entra a `/admin/usuarios`.
++
++---
++## Tercera tanda: UI de los perfiles
++`assets/theme.css` (tokens), `DashboardLayout.vue` (menú agrupado, drawer, topbar), `SearchToolbar.vue`, `FileDropzone.vue`, `stores/ui.js`.
++
++### Checklist visual
++- [ ] 360, 768 y 1280 px: sin scroll lateral de página; en mobile abre y cierra el menú (toque afuera, Esc, al navegar).
++- [ ] Alumno no ve Administración ni Docencia; `/admin/usuarios` por URL lo redirige. Suspendido ve solo el bloqueo.
++- [ ] Buscadores: limpiar con ✕, el texto se conserva al volver.
++- [ ] Subida: formato inválido, más de 50 MB, quitar, reemplazar, error y éxito.
++- [ ] Contraste: revisar textos lila en la landing.
++- [ ] Teclado: foco visible en menú, buscador y dropzone.
+diff --git a/render.yaml b/render.yaml
+index 6a05162..905e475 100644
+--- a/render.yaml
++++ b/render.yaml
+@@ -3,6 +3,9 @@ services:
+     name: queen-elizabeth-academy
+     env: node
+     plan: free
++    branch: main
++    autoDeployTrigger: commit
++    healthCheckPath: /api/health
+     buildCommand: npm install && cd client && npm install && npm run build && cd ..
+     startCommand: npm start
+     envVars:
+@@ -10,3 +13,25 @@ services:
+         sync: false
+       - key: SUPABASE_SERVICE_ROLE_KEY
+         sync: false
++      - key: VITE_SUPABASE_URL
++        sync: false
++      - key: VITE_SUPABASE_ANON_KEY
++        sync: false
++      - key: APP_BASE_URL
++        sync: false
++      - key: MP_ACCESS_TOKEN
++        sync: false
++      - key: MP_WEBHOOK_SECRET
++        sync: false
++      - key: SMTP_HOST
++        sync: false
++      - key: SMTP_PORT
++        sync: false
++      - key: SMTP_SECURE
++        sync: false
++      - key: SMTP_USER
++        sync: false
++      - key: SMTP_PASS
++        sync: false
++      - key: SMTP_FROM
++        sync: false
+diff --git a/server.js b/server.js
+index daf20bb..b76917e 100644
+--- a/server.js
++++ b/server.js
+@@ -2,6 +2,7 @@
+ require('dotenv').config();
+ 
+ const path = require('path');
++const crypto = require('crypto');
+ const express = require('express');
+ const { createClient } = require('@supabase/supabase-js');
+ const nodemailer = require('nodemailer');
+@@ -10,7 +11,14 @@ const { MercadoPagoConfig, Preference, Payment } = require('mercadopago');
+ const app = express();
+ app.use(express.json());
+ 
+-app.use(express.static(path.join(__dirname, 'client', 'dist')));
++app.set('trust proxy', 1);
++app.get('/api/health', (req, res) => res.json({ ok: true, commit: process.env.RENDER_GIT_COMMIT || null }));
++app.use(express.static(path.join(__dirname, 'client', 'dist'), {
++  setHeaders(res, file) {
++    const hashed = file.includes(`${path.sep}assets${path.sep}`);
++    res.setHeader('Cache-Control', hashed ? 'public, max-age=31536000, immutable' : 'no-cache');
++  },
++}));
+ 
+ const supabaseAdmin = createClient(
+   process.env.SUPABASE_URL,
+@@ -71,6 +79,10 @@ async function requireAuth(req, res, next) {
+     return res.status(401).json({ error: 'Perfil no encontrado' });
+   }
+ 
++  if (profile.role === 'student' && profile.payment_status === 'cancelado') {
++    return res.status(403).json({ error: 'Cuenta suspendida', code: 'ACCOUNT_SUSPENDED' });
++  }
++
+   req.user = { id: data.user.id, role: profile.role, paymentStatus: profile.payment_status };
+   next();
+ }
+@@ -100,19 +112,6 @@ async function requirePaidPlan(req, res, next) {
+   next();
+ }
+ 
+-app.get('/api/lessons/:id', requireAuth, async (req, res) => {
+-  const { user } = req;
+-  const hasCompleted = await hasCompletedPrevious(user.id, req.params.id);
+-  if (!hasCompleted) {
+-    return res.status(401).json({ error: 'Contenido bloqueado: completa el hito anterior.' });
+-  }
+-  res.json({ title: 'British Pronunciation', content: '...' });
+-});
+-
+-async function hasCompletedPrevious(userId, lessonId) {
+-  return true;
+-}
+-
+ app.get('/api/level-test/questions', requireAuth, requirePaidPlan, async (req, res) => {
+   const { data, error } = await supabaseAdmin
+     .from('level_test_questions')
+@@ -154,23 +153,26 @@ app.post('/api/level-test/submit', requireAuth, requirePaidPlan, async (req, res
+   if (existingError) return res.status(500).json({ error: existingError.message });
+   if (existing) return res.status(409).json({ error: 'Ya rendiste el Test de Nivel. No se puede repetir.' });
+ 
+-  const questionIds = answers.map((a) => a.question_id).filter(Boolean);
+   const { data: questions, error: qError } = await supabaseAdmin
+     .from('level_test_questions')
+     .select('id, level, correct_index')
+-    .in('id', questionIds);
++    .eq('is_active', true);
+   if (qError) return res.status(500).json({ error: qError.message });
+ 
+   const qMap = Object.fromEntries(questions.map((q) => [q.id, q]));
+   const levelScores = {};
+   let score = 0;
++  questions.forEach((q) => {
++    levelScores[q.level] = levelScores[q.level] || { correct: 0, total: 0 };
++    levelScores[q.level].total += 1;
++  });
++  const seen = new Set();
+ 
+   const gradedAnswers = answers.map((a) => {
+     const q = qMap[a.question_id];
+-    if (!q) return { question_id: a.question_id, selected_index: a.selected_index, correct: false };
++    if (!q || seen.has(a.question_id)) return { question_id: a.question_id, selected_index: a.selected_index, correct: false };
+     const correct = q.correct_index === a.selected_index;
+-    levelScores[q.level] = levelScores[q.level] || { correct: 0, total: 0 };
+-    levelScores[q.level].total += 1;
++    seen.add(a.question_id);
+     if (correct) {
+       levelScores[q.level].correct += 1;
+       score += 1;
+@@ -188,7 +190,7 @@ app.post('/api/level-test/submit', requireAuth, requirePaidPlan, async (req, res
+         student_id: req.user.id,
+         level_assigned: levelAssigned,
+         score,
+-        total_questions: answers.length,
++        total_questions: questions.length,
+         answers: gradedAnswers,
+         flagged_cheat: flaggedCheat,
+         cheat_events: cheatEvents || [],
+@@ -198,8 +200,12 @@ app.post('/api/level-test/submit', requireAuth, requirePaidPlan, async (req, res
+     ])
+     .select()
+     .single();
++  if (insertError?.code === '23505') return res.status(409).json({ error: 'Ya rendiste el Test de Nivel.' });
+   if (insertError) return res.status(500).json({ error: insertError.message });
+ 
++  const { error: levelError } = await supabaseAdmin.from('profiles').update({ level: levelAssigned }).eq('id', req.user.id);
++  if (levelError) console.error('No se pudo guardar el nivel:', levelError.message);
++
+   res.json({ result: inserted });
+ });
+ 
+@@ -251,7 +257,7 @@ async function verifyToken(req, res, next) {
+ }
+ 
+ app.post('/api/auth/ensure-profile', verifyToken, async (req, res) => {
+-  const { displayName, role } = req.body || {};
++  const { displayName } = req.body || {};
+   const user = req.authUser;
+ 
+   const { data: existing } = await supabaseAdmin
+@@ -266,7 +272,7 @@ app.post('/api/auth/ensure-profile', verifyToken, async (req, res) => {
+       id: user.id,
+       email: user.email,
+       display_name: displayName || user.email?.split('@')[0] || 'Usuario',
+-      role: ['student', 'teacher', 'admin'].includes(role) ? role : 'student',
++      role: 'student',
+       payment_status: 'pendiente',
+     },
+   ]);
+@@ -302,6 +308,14 @@ app.post('/api/payments/create-preference', requireAuth, async (req, res) => {
+       .eq('student_user_id', req.user.id)
+       .single();
+     if (existingError || !existing) return res.status(404).json({ error: 'Venta no encontrada' });
++    if (existing.status !== 'pendiente') {
++      return res.status(409).json({ error: 'Esta venta ya no está pendiente de pago.' });
++    }
++    if (existing.plan_id) {
++      const { data: active } = await supabaseAdmin
++        .from('plans').select('id').eq('id', existing.plan_id).eq('is_active', true).maybeSingle();
++      if (!active) return res.status(409).json({ error: 'Ese plan ya no está disponible.' });
++    }
+     sale = existing;
+     planName = existing.plan_name;
+     amount = existing.amount;
+@@ -321,7 +335,12 @@ app.post('/api/payments/create-preference', requireAuth, async (req, res) => {
+       .eq('id', req.user.id)
+       .single();
+ 
+-    const { data: newSale, error: saleError } = await supabaseAdmin
++    const { data: open } = await supabaseAdmin
++      .from('sales').select('*')
++      .eq('student_user_id', req.user.id).eq('plan_id', plan.id).eq('status', 'pendiente')
++      .eq('amount', plan.price).limit(1).maybeSingle();
++
++    const { data: newSale, error: saleError } = open ? { data: open } : await supabaseAdmin
+       .from('sales')
+       .insert([
+         {
+@@ -372,36 +391,88 @@ app.post('/api/payments/create-preference', requireAuth, async (req, res) => {
+   }
+ });
+ 
+-app.post('/api/payments/webhook', async (req, res) => {
+-  // Siempre respondemos 200 rápido; Mercado Pago reintenta si no.
+-  res.sendStatus(200);
++// Única función que cambia el estado de una venta según Mercado Pago (idempotente).
++async function applyPayment(info) {
++  const saleId = info.external_reference;
++  if (!saleId) return;
++  const { data: sale, error } = await supabaseAdmin.from('sales').select('*').eq('id', saleId).maybeSingle();
++  if (error) throw error;
++  if (!sale) return;
++
++  const reverted = ['refunded', 'charged_back'].includes(info.status);
++  let status;
++  if (info.status === 'approved') {
++    if (info.currency_id !== 'ARS' || Number(info.transaction_amount) < Number(sale.amount)) {
++      console.error('MP: monto/moneda no coincide', { saleId, paymentId: info.id });
++      return;
++    }
++    if (sale.status === 'pagado' && sale.mp_payment_id && sale.mp_payment_id !== String(info.id)) {
++      console.error('MP: posible DOBLE COBRO, revisar', { saleId, paymentId: info.id });
++      return;
++    }
++    status = 'pagado';
++  } else if (reverted && sale.mp_payment_id === String(info.id)) {
++    status = 'cancelado';
++  } else {
++    return; // rechazado/pendiente: la venta sigue pendiente y se puede reintentar
++  }
+ 
+-  const mpClient = getMpClient();
+-  if (!mpClient) return;
++  const upd = await supabaseAdmin.from('sales').update({ status, mp_payment_id: String(info.id) }).eq('id', saleId);
++  if (upd.error) throw upd.error;
++  if (!sale.student_user_id) return;
++  const prof = await supabaseAdmin
++    .from('profiles')
++    .update({ payment_status: status === 'pagado' ? 'pagado' : 'pendiente' })
++    .eq('id', sale.student_user_id)
++    .neq('payment_status', 'cancelado'); // una baja no se reactiva sola
++  if (prof.error) throw prof.error;
++}
+ 
+-  const paymentId = req.query['data.id'] || req.body?.data?.id || req.body?.id;
+-  const topic = req.query.type || req.body?.type;
+-  if (!paymentId || topic !== 'payment') return;
++function validSignature(req) {
++  const secret = process.env.MP_WEBHOOK_SECRET;
++  if (!secret) return true; // igual se consulta el pago real a la API de MP
++  const parts = Object.fromEntries(
++    String(req.get('x-signature') || '').split(',').map((p) => p.trim().split('='))
++  );
++  const id = String(req.query['data.id'] || '').toLowerCase();
++  const requestId = req.get('x-request-id');
++  const manifest = (id ? `id:${id};` : '') + (requestId ? `request-id:${requestId};` : '') + `ts:${parts.ts};`;
++  const expected = crypto.createHmac('sha256', secret).update(manifest).digest('hex');
++  const given = String(parts.v1 || '');
++  return given.length === expected.length && crypto.timingSafeEqual(Buffer.from(given), Buffer.from(expected));
++}
+ 
++app.post('/api/payments/webhook', async (req, res) => {
++  const mpClient = getMpClient();
++  if (!mpClient) return res.sendStatus(503);
++  const paymentId = req.query['data.id'] || req.body?.data?.id;
++  const topic = req.query.type || req.body?.type;
++  if (!paymentId || topic !== 'payment') return res.sendStatus(200);
++  if (!validSignature(req)) return res.sendStatus(401);
+   try {
+-    const payment = new Payment(mpClient);
+-    const info = await payment.get({ id: paymentId });
+-    const saleId = info.external_reference;
+-    if (!saleId) return;
+-
+-    const statusMap = { approved: 'pagado', rejected: 'cancelado', pending: 'pendiente', in_process: 'pendiente' };
+-    const newStatus = statusMap[info.status] || 'pendiente';
+-
+-    await supabaseAdmin.from('sales').update({ status: newStatus }).eq('id', saleId);
+-    if (newStatus === 'pagado') {
+-      await supabaseAdmin.from('profiles').update({ payment_status: 'pagado' }).eq(
+-        'id',
+-        (await supabaseAdmin.from('sales').select('student_user_id').eq('id', saleId).single()).data
+-          ?.student_user_id
+-      );
+-    }
++    await applyPayment(await new Payment(mpClient).get({ id: paymentId }));
++    res.sendStatus(200);
+   } catch (err) {
+     console.error('Mercado Pago webhook error:', err);
++    res.sendStatus(500); // MP reintenta
++  }
++});
++
++// Respaldo si el webhook se demora o se pierde
++app.post('/api/payments/sync', requireAuth, async (req, res) => {
++  const mpClient = getMpClient();
++  if (!mpClient) return res.sendStatus(503);
++  const { data: sale } = await supabaseAdmin
++    .from('sales').select('id').eq('id', req.body?.saleId).eq('student_user_id', req.user.id).maybeSingle();
++  if (!sale) return res.status(404).json({ error: 'Venta no encontrada' });
++  try {
++    const found = await new Payment(mpClient).search({ options: { external_reference: sale.id } });
++    const approved = (found.results || []).find((p) => p.status === 'approved');
++    if (approved) await applyPayment(approved);
++    res.json({ paid: !!approved });
++  } catch (err) {
++    console.error('Mercado Pago sync:', err);
++    res.status(502).json({ error: 'No se pudo consultar Mercado Pago' });
+   }
+ });
+ 
+diff --git a/supabase/2026-12_dos_planes.sql b/supabase/2026-12_dos_planes.sql
+new file mode 100644
+index 0000000..97da47c
+--- /dev/null
++++ b/supabase/2026-12_dos_planes.sql
+@@ -0,0 +1,14 @@
++-- Correr DESPUÉS de 2026-12_hardening_clases.sql
++begin;
++do $$ begin
++  if (select count(*) from plans where slug in ('explorer','scholar')) <> 2 then
++    raise exception 'Faltan los planes explorer/scholar';
++  end if;
++end $$;
++update plans set price=80000, name='Plan 2 horas', is_active=true where slug='explorer';
++update plans set price=90000, name='Plan 4 horas', is_active=true where slug='scholar';
++update plans set is_active=false where slug not in ('explorer','scholar');
++-- Ventas pendientes con plan dado de baja o precio viejo
++update sales s set status='cancelado' from plans p
++  where s.plan_id=p.id and s.status='pendiente' and (not p.is_active or s.amount<>p.price);
++commit;
+diff --git a/supabase/2026-12_hardening_clases.sql b/supabase/2026-12_hardening_clases.sql
+new file mode 100644
+index 0000000..6924004
+--- /dev/null
++++ b/supabase/2026-12_hardening_clases.sql
+@@ -0,0 +1,108 @@
++begin;
++create or replace function public.is_admin() returns boolean language sql stable security definer set search_path=public as
++$$ select exists(select 1 from profiles where id=auth.uid() and role='admin') $$;
++create or replace function public.is_staff() returns boolean language sql stable security definer set search_path=public as
++$$ select exists(select 1 from profiles where id=auth.uid() and role in ('admin','teacher')) $$;
++
++alter table profiles add column if not exists level text;
++update profiles p set level=r.level_assigned from level_test_results r where r.student_id=p.id and p.level is null;
++
++-- Anti escalada de privilegios (invoker: current_user es el rol que llama)
++create or replace function public.guard_profiles() returns trigger language plpgsql as $$
++begin
++  if tg_op='INSERT' then
++    new.role:='student'; new.payment_status:='pendiente'; new.level:=null;
++  elsif current_user in ('anon','authenticated') and not public.is_admin() then
++    if new.role is distinct from old.role or new.level is distinct from old.level
++       or (new.payment_status is distinct from old.payment_status and new.payment_status<>'cancelado') then
++      raise exception 'No autorizado' using errcode='42501';
++    end if;
++  end if;
++  return new;
++end $$;
++drop trigger if exists guard_profiles on profiles;
++create trigger guard_profiles before insert or update on profiles for each row execute function public.guard_profiles();
++
++create or replace function public.guard_sales() returns trigger language plpgsql as $$
++begin
++  if current_user in ('anon','authenticated') and not public.is_staff() then
++    if tg_op='UPDATE' then raise exception 'No autorizado' using errcode='42501'; end if;
++    new.status:='pendiente'; new.student_user_id:=auth.uid();
++    select price,name into new.amount,new.plan_name from public.plans where id=new.plan_id and is_active;
++    if not found then raise exception 'Plan inválido'; end if;
++  end if;
++  return new;
++end $$;
++drop trigger if exists guard_sales on sales;
++create trigger guard_sales before insert or update on sales for each row execute function public.guard_sales();
++alter table sales add column if not exists mp_payment_id text;
++
++-- Test de nivel: intento único y respuestas correctas ocultas
++create unique index if not exists level_test_one_attempt on level_test_results(student_id);
++do $$ declare r record; begin
++  for r in select policyname,tablename from pg_policies where schemaname='public'
++    and tablename in ('level_test_questions','level_test_results') loop
++    execute format('drop policy %I on public.%I',r.policyname,r.tablename);
++  end loop;
++end $$;
++alter table level_test_questions enable row level security;
++alter table level_test_results enable row level security;
++create policy q_admin on level_test_questions for all to authenticated using (is_admin()) with check (is_admin());
++create policy r_read on level_test_results for select to authenticated using (student_id=auth.uid() or is_staff());
++
++-- Datos institucionales (una sola fuente)
++create table if not exists site_settings(key text primary key, value text not null default '');
++insert into site_settings(key) values ('whatsapp'),('phone'),('email'),('instagram') on conflict do nothing;
++alter table site_settings enable row level security;
++drop policy if exists s_read on site_settings; drop policy if exists s_admin on site_settings;
++create policy s_read on site_settings for select using (true);
++create policy s_admin on site_settings for all to authenticated using (is_admin()) with check (is_admin());
++
++-- Clases grabadas (tipos de FK tomados de las tablas reales)
++do $$ declare lt text; begin
++  select format_type(atttypid,atttypmod) into lt from pg_attribute where attrelid='public.lessons'::regclass and attname='id';
++  execute format('create table if not exists public.lesson_videos(lesson_id %s primary key references public.lessons(id) on delete cascade, video_url text not null check (video_url ~ ''^https://''), description text, is_published boolean not null default false)',lt);
++  execute format('create table if not exists public.lesson_progress(student_id uuid references public.profiles(id) on delete cascade, lesson_id %s references public.lessons(id) on delete cascade, completed_at timestamptz not null default now(), primary key(student_id,lesson_id))',lt);
++  execute format('alter table public.extra_activities add column if not exists lesson_id %s references public.lessons(id) on delete set null',lt);
++end $$;
++
++create or replace function public.can_manage_lesson(p public.lessons.id%type) returns boolean
++language sql stable security definer set search_path=public as $$
++  select is_admin() or exists(select 1 from lessons l join courses c on c.id=l.course_id
++    join profiles me on me.id=auth.uid() and me.role='teacher' where l.id=p and c.teacher_id=me.id) $$;
++
++create or replace function public.can_access_lesson(p public.lessons.id%type) returns boolean
++language sql stable security definer set search_path=public as $$
++  select can_manage_lesson(p) or exists(
++    select 1 from lessons l
++    join courses c on c.id=l.course_id
++    join lesson_videos v on v.lesson_id=l.id and v.is_published
++    join profiles me on me.id=auth.uid() and me.payment_status='pagado'
++    where l.id=p
++      and coalesce(array_position(array['A1','A2','B1','B2','C1','C2'],c.level::text),1)
++        <= coalesce(array_position(array['A1','A2','B1','B2','C1','C2'],me.level),1)
++      and not exists(select 1 from lessons a join lesson_videos av on av.lesson_id=a.id and av.is_published
++        where a.course_id=l.course_id and a.position<l.position
++          and not exists(select 1 from lesson_progress g where g.lesson_id=a.id and g.student_id=me.id))) $$;
++
++alter table lesson_videos enable row level security;
++alter table lesson_progress enable row level security;
++drop policy if exists v_read on lesson_videos; drop policy if exists g_read on lesson_progress;
++create policy v_read on lesson_videos for select to authenticated using (can_access_lesson(lesson_id));
++create policy g_read on lesson_progress for select to authenticated using (student_id=auth.uid() or is_staff());
++
++create or replace function public.complete_lesson(p public.lessons.id%type) returns void
++language plpgsql security definer set search_path=public as $$
++begin
++  if not can_access_lesson(p) then raise exception 'Clase bloqueada' using errcode='42501'; end if;
++  insert into lesson_progress(student_id,lesson_id) values(auth.uid(),p) on conflict do nothing;
++end $$;
++
++create or replace function public.save_lesson_video(p public.lessons.id%type, p_url text, p_description text, p_published boolean)
++returns void language plpgsql security definer set search_path=public as $$
++begin
++  if not coalesce(can_manage_lesson(p),false) then raise exception 'No autorizado' using errcode='42501'; end if;
++  insert into lesson_videos values(p,p_url,p_description,p_published)
++  on conflict(lesson_id) do update set video_url=excluded.video_url, description=excluded.description, is_published=excluded.is_published;
++end $$;
++commit;
