@@ -1,0 +1,21 @@
+/* Solo si el usuario no pidió reducir movimiento */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .page { animation: page-in .45s ease both; }
+  @keyframes page-in { from { opacity: 0 } }
+
+  .btn, .plan__card, .metod__card, .tutor__card, .dash__panel, .sidebar__link, a {
+    transition: transform .3s ease, box-shadow .3s ease, background-color .3s ease,
+      color .3s ease, border-color .3s ease, opacity .3s ease;
+  }
+  .plan__card:hover, .metod__card:hover, .tutor__card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .btn:active { transform: scale(.97); }
+
+  /* Aparición al hacer scroll (navegadores sin soporte muestran todo normal) */
+  @supports (animation-timeline: view()) {
+    .section__header, .metod__card, .tutor__card, .cta__plans > *, .carousel {
+      animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%;
+    }
+    @keyframes reveal { from { opacity: 0; translate: 0 2rem } }
+  }
+}
