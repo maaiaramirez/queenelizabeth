@@ -1,18 +1,9 @@
-/* Paleta violeta / lila / beige. Redefine los tokens existentes, así se aplica a toda la app */
+/* Colores originales: azul oscuro y rojo (definidos en styles.css). Acá solo alias. */
 :root {
-  --navy:#2E1457; --navy-deep:#1F0C3D; --navy-mid:#3D1D70; --navy-light:#5B2C9D;
-  --red:#6D28D9; --red-hover:#5B21B6;
-  --gold:#C4B5FD; --gold-light:#DDD6FE; --gold-pale:#EDE9FE;
-  --ivory:#F7F1E6; --ivory-dark:#EDE4D3; --surface:#FFFDF9; --border:#DCD0E8;
-  --text-dark:#2E1457; --text-mid:#4B3B66; --text-muted:#685A80;
-  --accent:#6D28D9; --danger:#B42318; --success:#166534;
-  --focus:0 0 0 3px rgba(124,58,237,.35);
-  --shadow-sm:0 2px 8px rgba(46,20,87,.08); --shadow-md:0 6px 24px rgba(46,20,87,.12);
+  --surface:#FFFFFF; --accent:var(--navy); --danger:var(--red); --success:#166534;
+  --focus:0 0 0 3px rgba(13,27,62,.25);
 }
-/* Lila claro no contrasta sobre fondos claros */
-.section__eyebrow,.dash__card-value,.panel__header a,.tutor__tags span,.test__badge-earned,.test__stars,
-.level__xp,.lesson__status--progress,.sale-status--pendiente { color:var(--accent); }
-:focus-visible { outline:2px solid #7C3AED; outline-offset:2px; }
+:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
 
 .dashboard { grid-template-columns:260px minmax(0,1fr); }
 .dash__main { padding:0; overflow:visible; min-width:0; }
@@ -36,7 +27,7 @@
   .sidebar { display:flex; position:fixed; z-index:150; left:0; top:64px; width:min(280px,85vw);
     height:calc(100dvh - 64px); visibility:hidden; transform:translateX(-100%); transition:transform .2s,visibility .2s; }
   .sidebar.is-open { visibility:visible; transform:none; }
-  .backdrop { display:block; position:fixed; inset:64px 0 0; z-index:140; background:rgba(31,12,61,.55); border:0; }
+  .backdrop { display:block; position:fixed; inset:64px 0 0; z-index:140; background:rgba(7,15,36,.55); border:0; }
   .topbar__menu { display:inline-flex; }
 }
 @media (prefers-reduced-motion:reduce) { .dash__content,.skeleton { animation:none; } .sidebar { transition:none; } }
