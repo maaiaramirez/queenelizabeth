@@ -12,7 +12,7 @@ onMounted(() => auth.init())
   <div class="app-shell">
     <NavBar />
     <RouterView v-slot="{ Component, route }">
-      <div :key="route.path" class="page">
+      <div :key="route.path" class="route-view">
         <component :is="Component" />
       </div>
     </RouterView>
