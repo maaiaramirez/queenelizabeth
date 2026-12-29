@@ -5,6 +5,7 @@ import router from './router'
 import './assets/styles.css'
 import './assets/app.css'
 import './assets/theme.css'
+import './assets/motion.css'
 
 const app = createApp(App)
 app.use(createPinia())
