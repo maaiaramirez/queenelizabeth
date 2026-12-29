@@ -1,7 +1,7 @@
 /* Solo si el usuario no pidió reducir movimiento */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .page { animation: page-in .45s ease both; }
+  .route-view { animation: page-in .45s ease both; }
   @keyframes page-in { from { opacity: 0 } }
 
   .btn, .plan__card, .metod__card, .tutor__card, .dash__panel, .sidebar__link, a {
